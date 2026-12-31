@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja-jp" class="scroll-smooth dark">
+  <head><meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>オタクの収納</title>
+<meta name="description" content="概要
+断捨離やこんまりメソッドなど物を捨てる方法論は流行ったけれど、オタクのコレクションを捨てずにかつ上手に収納するってのはあまり聞かないと思ったので、私自身の1
+0年以上に及ぶ一人暮らしから得た収納に関する知見についてのまとめ。
+はじめに
+収納に関して検索すると「ごみは捨てろ」という当たり前のことや「この100均グッズが便利」とかいうテクニックは簡単にみつけられるものの「具体的にどんな作業を行
+えば部屋が片付けられるか」ということが非常に分かりにくいように感じたので、私が具体的に行っている方法をまとめました。">
+<link rel="canonical" href="https://sokosun.github.io/posts/185796393639/">
+<link rel="robots" href="/robots.txt" />
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+<link rel="icon" href="/favicon.ico" type="image/x-icon" /><link rel="stylesheet" href="https://sokosun.github.io/css/app.min.ed1412d7c21067b4979494ab480b7310154bb83a8e7b45ae299333e597a1977e.css" integrity="sha256-7RQS18IQZ7SXlJSrSAtzEBVLuDqOe0WuKZMz5Zehl34=" ><link rel="stylesheet" href="https://sokosun.github.io/css/user.css" >
+</head>
+
+  <body class="max-w-screen-md mx-auto px-2.5">
+    <div class="header">
+      <header class="flex flex-col sm:flex-row items-center gap-5 sm:gap-10 pt-16 py-12">
+   
+
+
+<div class="flex-none w-20 h-20 rounded-full overflow-hidden">
+  <a href="https://sokosun.github.io/">
+    <img
+      srcset="/img/avatar_hu_839faf938ca27a75.png 80w"
+      src="/img/avatar.png"
+      width="80"
+      height="80"
+      alt="X に書ききれないことはここに"
+    />
+  </a>
+</div>
+
+  
+  <div class="flex flex-col gap-5">
+    <a href="https://sokosun.github.io/">
+  <h1 id="site-title">X に書ききれないことはここに</h1>
+</a>
+ 
+    <nav>
+  <ul>
+     
+    
+    <li>
+      <a href="/" class="">
+        Home
+      </a>
+    </li>
+    
+    <li>
+      <a href="/posts" class="">
+        Posts
+      </a>
+    </li>
+    
+  </ul>
+</nav>
+
+  </div>
+</header>
+
+      <button class="toggle-theme" aria-label="Toggle Theme" title="Toggle Theme" onclick="toggleTheme()">
+  <span class="theme-icon light"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+</svg> </span>
+  <span class="theme-icon dark"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+</svg> </span>
+</button>
+
+<script>
+  function getPreferredTheme() {
+    const saved = sessionStorage.getItem('theme');
+    if (saved) return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme) {
+    const html = document.querySelector('html');
+
+    if (theme === 'light') {
+      html.classList.remove('dark');
+      document.querySelector('.theme-icon.light').style.display = 'none';
+      document.querySelector('.theme-icon.dark').style.display = 'block';
+    } else {
+      html.classList.add('dark');
+      document.querySelector('.theme-icon.dark').style.display = 'none';
+      document.querySelector('.theme-icon.light').style.display = 'block';
+    }
+  }
+
+  function toggleTheme() {
+    const current = document.querySelector('html').classList.contains('dark') ? 'dark' : 'light';
+    const next = current === 'light' ? 'dark' : 'light';
+    sessionStorage.setItem('theme', next);
+    applyTheme(next);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    applyTheme(getPreferredTheme());
+  });
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+    if (!sessionStorage.getItem('theme')) {
+      applyTheme(e.matches ? 'dark' : 'light');
+    }
+  });
+</script>
+    </div>
+  
+    <main id="content">
+
+<article class="flex flex-col gap-10">
+  <header class="flex flex-col gap-2">
+    <h2 class="title-large">オタクの収納</h2>
+
+    <div class="meta">
+      
+      <time datetime="2019-06-24 02:20:00 -0800 -0800" title='Mon, Jun 24, 2019, 2:20 AM -0800'>
+        24/06/2019 - Estimated reading time: 1 minutes
+      </time>
+
+       
+      
+    </div>
+  </header>
+
+  
+
+  <section><h2 id="概要">概要</h2>
+<p>断捨離やこんまりメソッドなど物を捨てる方法論は流行ったけれど、オタクのコレクションを捨てずにかつ上手に収納するってのはあまり聞かないと思ったので、私自身の1
+0年以上に及ぶ一人暮らしから得た収納に関する知見についてのまとめ。</p>
+<h2 id="はじめに">はじめに</h2>
+<p>収納に関して検索すると「ごみは捨てろ」という当たり前のことや「この100均グッズが便利」とかいうテクニックは簡単にみつけられるものの「具体的にどんな作業を行
+えば部屋が片付けられるか」ということが非常に分かりにくいように感じたので、私が具体的に行っている方法をまとめました。</p>
+<p>私自身は特定のジャンルに特化したオタクではなく、漫画も本もゲームソフトもフィギュアもCD・DVDも家電もカメラも模型も自作コスプレも、、、と多種多様な荷物を
+抱えるオタクです。そのためこの記事は雑多なものをいかに収納するかという内容で、漫画ばかり大量に所有する人がいかに管理するかという内容ではありません。</p>
+<h2 id="準備">準備</h2>
+<p>狭いスペースに大量の荷物を収納するのは管理コストがかかります。私は以前6畳一間のアパートに住んでいたのですが「作業するためには家具を移動させなければならない
+」「作業に使う素材を取り出すためには荷物を移動させなければならない」とまるで15ゲームのような状況でした。</p>
+<p>あるとき広い部屋に引っ越してみたら作業が思いのほかやり易くなって、メモリの足りないPCにメモリを増設したかのような快適さを感じたことがあります。「痩せたいな
+ら見えるところに食べ物を置くな」とはよく言われますが「やりやすい環境を整える」というのは想像以上に作業のハードルを下げる効果があります。</p>
+<p>そこで作業のハードルを下げるための収納方法を模索してみたのですが、ズボラな私にとっては「<strong>使いやすい収納スペース（収納力）＞よく使うものの収納に必要なスペ
+ース（物量）</strong>」を維持するのが必要だということでした。 要は使わないけど捨てられないものは封印してしまっても問題にならないし、使いにくい収納スペースはあっ
+ても片づけられなくなってしまう、そしてそもそも収納スペースが足りなければ絶対に片付かないということです。</p>
+<p>だからまずは<strong>収納力</strong>と<strong>物量</strong>をざっくり引っ越し段ボール〇箱分とでも見積もった後、引っ越しや収納用品(後述)の追加導入などで収納力を増やしたり、断
+捨離などで物量を減らしてなんとかします。 なお、ここでなんとか「収納力＞物量」にできないなら既に詰んでいるので、ここから先は諦めたほうがいいかもしれません。</p>
+<h2 id="収納">収納</h2>
+<p>収納用品は探せばいくらでもみつかりますが、収納に関して言えば専用品を導入するより汎用品を専用化する方が物量の増減に対応しやすいので私は以下5種類の収納用品で
+ほとんどの物を収納しています。</p>
+<ul>
+<li>本棚</li>
+<li>収納棚</li>
+<li>薄型引き出し</li>
+<li>パイプハンガー＋埃避けカバー</li>
+<li>コンテナ（段ボール）</li>
+</ul>
+<h2 id="本棚">本棚</h2>
+<p>本、漫画、同人誌、CD、ゲームソフト、フィギュアなど収納＆飾るスペース。絶対に<strong>段の高さを調整できる</strong>もの。 そもそも本棚に重い本をみっちり詰め込むと本
+体や床の耐荷重を超える可能性があるので、重くない円盤類やフィギュアなど飾るスペースを混在させて調整。なお、捨てられないが本棚に並べるほどでもないものはコンテ
+ナ（段ボール）等で保管。</p>
+<p>例えば IKEA のビリー</p>
+<p><a href="https://www.ikea.com/jp/ja/catalog/products/10351568/">https://www.ikea.com/jp/ja/catalog/products/10351568/</a></p>
+<h2 id="収納棚">収納棚</h2>
+<p>掃除機、ブラーバ、ミシン、カッティングマシン、カメラ、プリンタ、アイロン、ヘッドマネキン、工具箱、衣類（普段着）など、それなりの体積があって置き場がないと邪
+魔なものを垂直方向に収納するスペース。あればクローゼット備え付けの棚でも可。カラーボックスでも可。</p>
+<h2 id="パイプハンガー埃避けカバー">パイプハンガー＋埃避けカバー</h2>
+<p>衣類をかけたまま収納するスペース。クローゼットで足りるなら不要。コスプレなんかが趣味だと足りなくなるので必要。安物はパイプが細くて強度が低いので要確認。</p>
+<h2 id="薄型引き出し">薄型引き出し</h2>
+<p>書類から日用品、旅行用品、洋裁小物、メイク道具、電子部品、模型用品など小物ツール類なんでも収納スペース。</p>
+<p>例えば アイリスオーヤマのスーパークリアチェスト</p>
+<p>&lt;https://www.google.com/search?q=%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E3%82%AF
+%E3%83%AA%E3%82%A2%E3%83%81%E3%82%A7%E3%82%B9%E3%83%88&gt;</p>
+<h2 id="コンテナ段ボール">コンテナ（段ボール）</h2>
+<p>不定形のモノを入れて積める箱。コスプレ製作用の布や素材のストック、シーズンオフの衣類、スポーツ用品、自作PCパーツ、作業途中のモノから捨てられないモノまで。
+引き出しなどと異なり、上の箱をどけないと下の箱が取り出せないので原則的に<strong>開封頻度が年数回以下のもの</strong>の収納以外には使わない。作業途中のモノは最上段に積
+んで終わったら空ける。中身が何か分からなくなりがちなら半透明のコンテナが便利。</p>
+<p>例えば トラスコ中山のスケルコン</p>
+<p>&lt;https://www.google.com/search?q=%E3%82%B9%E3%82%B1%E3%83%AB%E3%82%B3%E3%83%B3</p>
+<blockquote>
+</blockquote>
+<h2 id="実例">実例</h2>
+<h2 id="本棚-1">本棚</h2>
+<p>本体はIKEAのビリーに棚を追加したもので、金の水玉模様はそういうシートを貼っています。下段に重い本を配置し、中段は飾るスペース、上段は軽い漫画やゲームソフ
+トなど。中上段に<strong>仮置き場（積読置き場）を用意して、買ってきたものはここへ置き、読み終わったり適当なタイミングで移動</strong>しています。空いているように見えま
+すが、詰めると物が床に溢れるので、意図して空けています。 <img src="../../media/185796393639_0.jpg" alt=""></p>
+<h2 id="薄型引き出し-1">薄型引き出し</h2>
+<p>洋裁関連の小物はとりあえず引き出しに突っ込んでおき、必要な時は<strong>引き出しごと作業スペースへ持っていきます</strong>。この程度のスペースであれば物をなくしてもみつ
+けられるので整理は適当です。（きれいに整頓しても維持できないので、作業効率が落ちない程度に手を抜いています）
+<img src="../../media/185796393639_1.jpg" alt=""></p>
+<h2 id="コンテナ">コンテナ</h2>
+<p>絡まりやすいケーブル類は種類ごとにジッパー付きビニール袋にまとめてからコンテナに入れています。なお、この中にあるケーブルは多くても年に数回しか使わないような
+ものばかりで、頻繁に使うケーブルは使用場所近くに置いています。 <img src="../../media/185796393639_2.jpg" alt=""></p>
+</section>
+
+  
+    
+  
+
+    
+  
+
+
+  <footer>
+    
+  </footer>
+</article>
+
+
+    </main><footer class="pt-5 pb-10 grid gap-3 sm:grid-cols-2">
+    <div class="text-xs font-semibold text-gray-500 order-2 sm:order-1">
+  © 2026 —
+  <a href="https://sokosun.github.io/">X に書ききれないことはここに</a> 
+  <span class="font-normal">with</span>
+  <a
+    href="https://github.com/nixentric/Lowkey-Hugo-Theme"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Lowkey
+  </a>
+</div>
+
+    <div class="order-1 sm:order-2">
+  <ul class="flex sm:justify-end gap-5">
+    
+    
+    <li>    
+      <a href="https://twitter.com/sokoX2" target="_blank" rel="me noopener noreferrer">X</a>
+    </li>
+    
+    <li>    
+      <a href="https://github.com/sokosun/" target="_blank" rel="me noopener noreferrer">GitHub</a>
+    </li>
+    
+    
+  </ul>
+</div>
+
+</footer></body>
+</html>

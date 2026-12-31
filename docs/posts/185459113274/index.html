@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja-jp" class="scroll-smooth dark">
+  <head><meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ウィッグアレンジ力の高め方</title>
+<meta name="description" content="概要
+ウィッグアレンジのスキルを高めたいと思って検索してみたところ「初心者向け」「特定のキャラウィッグの作り方」のような断片的な情報が多く、体系的な情報が見当たら
+なかったので自分でまとめてみた。
+具体的には完成品※を見て、同じくらいの見た目のものを自力で再現するために必要となる程度の知識(の集め方)について。
+※ 例えば fuwat のタイムライン : https://mobile.twitter.com/fuwat_wig">
+<link rel="canonical" href="https://sokosun.github.io/posts/185459113274/">
+<link rel="robots" href="/robots.txt" />
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+<link rel="icon" href="/favicon.ico" type="image/x-icon" /><link rel="stylesheet" href="https://sokosun.github.io/css/app.min.ed1412d7c21067b4979494ab480b7310154bb83a8e7b45ae299333e597a1977e.css" integrity="sha256-7RQS18IQZ7SXlJSrSAtzEBVLuDqOe0WuKZMz5Zehl34=" ><link rel="stylesheet" href="https://sokosun.github.io/css/user.css" >
+</head>
+
+  <body class="max-w-screen-md mx-auto px-2.5">
+    <div class="header">
+      <header class="flex flex-col sm:flex-row items-center gap-5 sm:gap-10 pt-16 py-12">
+   
+
+
+<div class="flex-none w-20 h-20 rounded-full overflow-hidden">
+  <a href="https://sokosun.github.io/">
+    <img
+      srcset="/img/avatar_hu_839faf938ca27a75.png 80w"
+      src="/img/avatar.png"
+      width="80"
+      height="80"
+      alt="X に書ききれないことはここに"
+    />
+  </a>
+</div>
+
+  
+  <div class="flex flex-col gap-5">
+    <a href="https://sokosun.github.io/">
+  <h1 id="site-title">X に書ききれないことはここに</h1>
+</a>
+ 
+    <nav>
+  <ul>
+     
+    
+    <li>
+      <a href="/" class="">
+        Home
+      </a>
+    </li>
+    
+    <li>
+      <a href="/posts" class="">
+        Posts
+      </a>
+    </li>
+    
+  </ul>
+</nav>
+
+  </div>
+</header>
+
+      <button class="toggle-theme" aria-label="Toggle Theme" title="Toggle Theme" onclick="toggleTheme()">
+  <span class="theme-icon light"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+</svg> </span>
+  <span class="theme-icon dark"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+</svg> </span>
+</button>
+
+<script>
+  function getPreferredTheme() {
+    const saved = sessionStorage.getItem('theme');
+    if (saved) return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme) {
+    const html = document.querySelector('html');
+
+    if (theme === 'light') {
+      html.classList.remove('dark');
+      document.querySelector('.theme-icon.light').style.display = 'none';
+      document.querySelector('.theme-icon.dark').style.display = 'block';
+    } else {
+      html.classList.add('dark');
+      document.querySelector('.theme-icon.dark').style.display = 'none';
+      document.querySelector('.theme-icon.light').style.display = 'block';
+    }
+  }
+
+  function toggleTheme() {
+    const current = document.querySelector('html').classList.contains('dark') ? 'dark' : 'light';
+    const next = current === 'light' ? 'dark' : 'light';
+    sessionStorage.setItem('theme', next);
+    applyTheme(next);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    applyTheme(getPreferredTheme());
+  });
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+    if (!sessionStorage.getItem('theme')) {
+      applyTheme(e.matches ? 'dark' : 'light');
+    }
+  });
+</script>
+    </div>
+  
+    <main id="content">
+
+<article class="flex flex-col gap-10">
+  <header class="flex flex-col gap-2">
+    <h2 class="title-large">ウィッグアレンジ力の高め方</h2>
+
+    <div class="meta">
+      
+      <time datetime="2019-06-09 07:02:00 -0800 -0800" title='Sun, Jun 9, 2019, 7:02 AM -0800'>
+        09/06/2019 - Estimated reading time: 1 minutes
+      </time>
+
+       
+      
+    </div>
+  </header>
+
+  
+
+  <section><h1 id="概要">概要</h1>
+<p>ウィッグアレンジのスキルを高めたいと思って検索してみたところ「初心者向け」「特定のキャラウィッグの作り方」のような断片的な情報が多く、体系的な情報が見当たら
+なかったので自分でまとめてみた。</p>
+<p>具体的には完成品※を見て、同じくらいの見た目のものを自力で再現するために必要となる程度の知識(の集め方)について。</p>
+<p>※ 例えば fuwat のタイムライン : <a href="https://mobile.twitter.com/fuwat_wig">https://mobile.twitter.com/fuwat_wig</a></p>
+<h1 id="情報源">情報源</h1>
+<p>ウィッグ屋のブログが比較的便利。特にクラッセ。ただしブログを書く人によってレベルが違うので量を読んでカバーするしかなさそう。作業手順を見たいときはYoutu
+beも便利。</p>
+<ul>
+<li>アシスト <a href="http://staffblog.anihiro.jp/?cat=11">http://staffblog.anihiro.jp/?cat=11</a></li>
+<li>エアリー <a href="https://blog.airily.jp/">https://blog.airily.jp/</a></li>
+<li>クラッセ <a href="https://classewig.com/wig/blog/">https://classewig.com/wig/blog/</a></li>
+<li>スワローテイル <a href="https://swallowtail-wig.com/SHOP/g5141/list.html">https://swallowtail-wig.com/SHOP/g5141/list.html</a></li>
+<li>メイプル <a href="https://ameblo.jp/maplewig/">https://ameblo.jp/maplewig/</a></li>
+</ul>
+<p>役には立たないけど興味深いのでこれも。</p>
+<ul>
+<li>コスプレイヤー御用達！ウィッグの美容院に聞いた「髪型が難しいキャラ」 <a href="https://www.e-aidem.com/ch/jimocoro/entry/okichi04">https://www.e-aidem.com/ch/jimocoro/entry/okichi04</a></li>
+</ul>
+<h1 id="技術">技術</h1>
+<p>ウィッグアレンジの技術といっても様々なので大別すると以下4つ。</p>
+<ul>
+<li>染色</li>
+<li>造形</li>
+<li>カット</li>
+<li>セット</li>
+</ul>
+<h2 id="染色">染色</h2>
+<p>染色はグラデーションが必要な場合の技術。 以前は欲しい色を作るという用途もあったが、最近はウィッグのカラーバリエーションが十分あるので実用性は薄い。
+複数色のウィッグを合体させる、メッシュを入れるというのは染色ではなくカット技術でカバーするのが現代的。
+ただし、ヘアチョークやら油性ペンという手もあるので知っておくに越したことはない。</p>
+<p>// 染色後の色移りや色落ちなどの問題もあるし、ちゃんと知りたいなら有機化学でも勉強すればいいんじゃないかな</p>
+<p>参考：</p>
+<ul>
+<li>◆グラデーションウィッグを作ろう！みやこ染め「ポリエステルダイ」で染色実験◆ <a href="https://classewig.com/wig/blog/?p=8981">https://classewig.com/wig/blog/?p=8981</a></li>
+<li>◆ヘアチョークで簡単カラーチェンジ！桂小五郎風（初級★★★）◆ <a href="https://classewig.com/wig/blog/?p=7320">https://classewig.com/wig/blog/?p=7320</a></li>
+<li>ウィッグをコピックでムラなく染める裏技 <a href="https://classewig.com/wig/blog/?p=779">https://classewig.com/wig/blog/?p=779</a></li>
+</ul>
+<h2 id="造形">造形</h2>
+<p>造形は特異な髪パーツを作るための技術。
+重力に反する髪型などはアイロン・ワックス・スプレーなどで頑張るよりも造形パーツを作ってしまう方が楽なことがある。基本的には心材に毛束を張り付け。例えば</p>
+<ul>
+<li>ワイヤーを仕込んで重力に逆らう髪型を再現</li>
+<li>発泡スチロールやエアパッキンを心材にして嵩張る髪型を再現</li>
+<li>シート状の心材に毛を張り付けて広がる髪型を再現</li>
+</ul>
+<p>参考：</p>
+<ul>
+<li>◆COSボードを使ったアリーシャ風アレンジ(中級★★★)◆ <a href="https://classewig.com/wig/blog/?p=8081">https://classewig.com/wig/blog/?p=8081</a></li>
+<li>◆ジャスミン風に大変身(上級★★)◆ <a href="https://classewig.com/wig/blog/?p=7820">https://classewig.com/wig/blog/?p=7820</a></li>
+</ul>
+<h2 id="カット">カット</h2>
+<p>基本的なカット方法は人毛のカット方法を参考にすればよいので省略。
+コスプレウィッグは人毛と生え方や扱い方などで違いがあって、コスプレ用で特に気をつけた方が良さそうなのは以下。</p>
+<ul>
+<li>静電気でハネ易いので、毛を梳くときは内側の毛を梳く</li>
+<li>生え際を出すときはネットが見えないように毛束を張り付けて隠す</li>
+<li>人毛に比べて量が多くないので透けないように加減する</li>
+</ul>
+<p>そのほか以下のような技術もあるが、そこまでクリティカルではないので詳細は必要になったら検索。</p>
+<ul>
+<li>毛束縫い付け or 貼り付け</li>
+<li>ウィッグの合体</li>
+</ul>
+<h2 id="セット">セット</h2>
+<p>ウィッグアレンジの本題はだいたいセット。見栄えが良ければ十分なので接着剤で固めるとか人毛では絶対使わないような技術が多い。よく使われるのは以下に示すような熱
+加工またはケミカル加工。</p>
+<ul>
+<li>コテ</li>
+<li>アイロン</li>
+<li>ドライヤー</li>
+<li>お湯パーマ</li>
+<li>ワックス</li>
+<li>水のり</li>
+<li>薄めた木工用ボンド</li>
+<li>瞬間接着剤</li>
+<li>スプレー</li>
+</ul>
+<p>ただしケミカルはパリっとしがちなのでふわっとさせたい場合は逆毛立てて盛り髪。</p>
+<p>参考：</p>
+<ul>
+<li>◆聖なる夜はツリーウィッグで！外ハネ＆編み込みアレンジ(上級★★)◆ <a href="https://classewig.com/wig/blog/?p=7497">https://classewig.com/wig/blog/?p=7497</a></li>
+<li>◆HUGっと！プリキュアシリーズ第2弾♪キュアアンジュ◆ <a href="https://classewig.com/wig/blog/?p=8592">https://classewig.com/wig/blog/?p=8592</a></li>
+<li>◆HUGっと！プリキュアシリーズ第3弾♪キュアエトワール◆ <a href="https://classewig.com/wig/blog/?p=8618">https://classewig.com/wig/blog/?p=8618</a></li>
+</ul>
+<p>おそらくセットのスキルを伸ばすには知識・経験ともそれなりに必要だけれども、便利ツールで経験不足を補うということはできるかもしれない。例えばアシストのお団子パ
+ーツと三つ編みパーツを組み合わせてアルトリアさんとか。</p>
+<ul>
+<li>アシスト お団子パーツ <a href="https://www.assist-wig.com/wig/premium/style/point_wig/dumpling_parts">https://www.assist-wig.com/wig/premium/style/point_wig/dumpling_parts</a></li>
+<li>アシスト 三つ編みパーツ <a href="https://www.assist-wig.com/wig/premium/style/point_wig/french_braid_parts">https://www.assist-wig.com/wig/premium/style/point_wig/french_braid_parts</a></li>
+</ul>
+<p>さて、あとは知識と経験を積み上げるだけだ。</p>
+</section>
+
+  
+    
+  
+
+    
+  
+
+
+  <footer>
+    
+  </footer>
+</article>
+
+
+    </main><footer class="pt-5 pb-10 grid gap-3 sm:grid-cols-2">
+    <div class="text-xs font-semibold text-gray-500 order-2 sm:order-1">
+  © 2026 —
+  <a href="https://sokosun.github.io/">X に書ききれないことはここに</a> 
+  <span class="font-normal">with</span>
+  <a
+    href="https://github.com/nixentric/Lowkey-Hugo-Theme"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Lowkey
+  </a>
+</div>
+
+    <div class="order-1 sm:order-2">
+  <ul class="flex sm:justify-end gap-5">
+    
+    
+    <li>    
+      <a href="https://twitter.com/sokoX2" target="_blank" rel="me noopener noreferrer">X</a>
+    </li>
+    
+    <li>    
+      <a href="https://github.com/sokosun/" target="_blank" rel="me noopener noreferrer">GitHub</a>
+    </li>
+    
+    
+  </ul>
+</div>
+
+</footer></body>
+</html>

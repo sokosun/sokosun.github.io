@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja-jp" class="scroll-smooth dark">
+  <head><meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>忙しい人のための Fusion 360</title>
+<meta name="description" content="概要
+個人非商用なら無償で使える Fusion 360 という 3DCAD
+アプリケーションがあります。結構便利なんですが、機能が多過ぎて最低限必要なところが分かりにくいと感じたので、これだけ覚えればなんとかなる機能をまとめました。">
+<link rel="canonical" href="https://sokosun.github.io/posts/614516847136653312/">
+<link rel="robots" href="/robots.txt" />
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+<link rel="icon" href="/favicon.ico" type="image/x-icon" /><link rel="stylesheet" href="https://sokosun.github.io/css/app.min.ed1412d7c21067b4979494ab480b7310154bb83a8e7b45ae299333e597a1977e.css" integrity="sha256-7RQS18IQZ7SXlJSrSAtzEBVLuDqOe0WuKZMz5Zehl34=" ><link rel="stylesheet" href="https://sokosun.github.io/css/user.css" >
+</head>
+
+  <body class="max-w-screen-md mx-auto px-2.5">
+    <div class="header">
+      <header class="flex flex-col sm:flex-row items-center gap-5 sm:gap-10 pt-16 py-12">
+   
+
+
+<div class="flex-none w-20 h-20 rounded-full overflow-hidden">
+  <a href="https://sokosun.github.io/">
+    <img
+      srcset="/img/avatar_hu_839faf938ca27a75.png 80w"
+      src="/img/avatar.png"
+      width="80"
+      height="80"
+      alt="X に書ききれないことはここに"
+    />
+  </a>
+</div>
+
+  
+  <div class="flex flex-col gap-5">
+    <a href="https://sokosun.github.io/">
+  <h1 id="site-title">X に書ききれないことはここに</h1>
+</a>
+ 
+    <nav>
+  <ul>
+     
+    
+    <li>
+      <a href="/" class="">
+        Home
+      </a>
+    </li>
+    
+    <li>
+      <a href="/posts" class="">
+        Posts
+      </a>
+    </li>
+    
+  </ul>
+</nav>
+
+  </div>
+</header>
+
+      <button class="toggle-theme" aria-label="Toggle Theme" title="Toggle Theme" onclick="toggleTheme()">
+  <span class="theme-icon light"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+</svg> </span>
+  <span class="theme-icon dark"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+</svg> </span>
+</button>
+
+<script>
+  function getPreferredTheme() {
+    const saved = sessionStorage.getItem('theme');
+    if (saved) return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme) {
+    const html = document.querySelector('html');
+
+    if (theme === 'light') {
+      html.classList.remove('dark');
+      document.querySelector('.theme-icon.light').style.display = 'none';
+      document.querySelector('.theme-icon.dark').style.display = 'block';
+    } else {
+      html.classList.add('dark');
+      document.querySelector('.theme-icon.dark').style.display = 'none';
+      document.querySelector('.theme-icon.light').style.display = 'block';
+    }
+  }
+
+  function toggleTheme() {
+    const current = document.querySelector('html').classList.contains('dark') ? 'dark' : 'light';
+    const next = current === 'light' ? 'dark' : 'light';
+    sessionStorage.setItem('theme', next);
+    applyTheme(next);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    applyTheme(getPreferredTheme());
+  });
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+    if (!sessionStorage.getItem('theme')) {
+      applyTheme(e.matches ? 'dark' : 'light');
+    }
+  });
+</script>
+    </div>
+  
+    <main id="content">
+
+<article class="flex flex-col gap-10">
+  <header class="flex flex-col gap-2">
+    <h2 class="title-large">忙しい人のための Fusion 360</h2>
+
+    <div class="meta">
+      
+      <time datetime="2020-04-05 10:08:00 -0800 -0800" title='Sun, Apr 5, 2020, 10:08 AM -0800'>
+        05/04/2020 - Estimated reading time: 1 minutes
+      </time>
+
+       
+      
+    </div>
+  </header>
+
+  
+
+  <section><h1 id="概要">概要</h1>
+<p>個人非商用なら無償で使える Fusion 360 という 3DCAD
+アプリケーションがあります。結構便利なんですが、機能が多過ぎて最低限必要なところが分かりにくいと感じたので、これだけ覚えればなんとかなる機能をまとめました。</p>
+<h1 id="メニュー">メニュー</h1>
+<p>Fusion 360 では以下のようにメニューが呼び出せます。</p>
+<p><img src="../../media/614516847136653312_0.jpg" alt=""></p>
+<p><img src="../../media/614516847136653312_1.jpg" alt=""></p>
+<p>最低限以下の項目(画像で矢印のついた項目)を覚えればなんとかなります。</p>
+<ul>
+<li>スケッチを作成</li>
+<li>押し出し</li>
+<li>回転</li>
+<li>スイープ</li>
+<li>ミラー</li>
+<li>フィレット</li>
+<li>面取り</li>
+<li>シェル</li>
+<li>結合</li>
+<li>移動／コピー</li>
+<li>削除</li>
+<li>3点を通過する平面</li>
+<li>STL形式で保存</li>
+</ul>
+<h1 id="必須機能">必須機能</h1>
+<h2 id="スケッチを作成">スケッチを作成</h2>
+<p><img src="../../media/614516847136653312_2.jpg" alt=""></p>
+<p>平面を選んで、選んだ平面上に基準となる図形を作図します。 操作自体は難しくないのですが2点ほど知っておくべきことがあります。</p>
+<p>1つ目は <strong>奥行方向に意図せず位置がずれる</strong>ことがあります。
+そもそも2次元のインタフェースで完全な3次元の操作は不可能なので、3次元方向のスケッチを作成したい場合は
+画像のような2次元視点でスケッチを完成させてから点なり線なりを移動ツールを使って平行移動させるのが確実です。</p>
+<p>2つ目は<strong>意図しない自動拘束</strong>のせいで操作が効かなくなることがあります。 3DCADツールには拘束という機能があり、
+例えば角を常に直角にしたり、辺の長さを固定して、 スケッチを修正した際に拘束した箇所を自動で追従させることができます。</p>
+<p>Fusion 360 はこの拘束を自動で追加する機能があり、設定で無効化することもできません。 特に原点基準でスケッチを描くと、原点拘束がついて
+移動させようとしても(エラーメッセージも何も出ずに)移動できないといったことが起きたりします。</p>
+<p>拘束の外し方やどんな拘束が効いているか確認するのは分かりにくいので、 もし操作が効かなくなったら、スケッチを削除して作り直す方が経験上早いです。</p>
+<h2 id="押し出し切り取り">押し出し(＆切り取り)</h2>
+<p>描いたスケッチを元にボディ(立体)を作ったり、ボディを削ったりする機能が押し出しです。 スケッチの選択した部分に対して押し出しできます。</p>
+<p><img src="../../media/614516847136653312_3.jpg" alt=""></p>
+<p><img src="../../media/614516847136653312_4.jpg" alt=""></p>
+<p>また、スケッチはボディにも作成できるので、押し出したボディに横から穴をあけるといったことができます。</p>
+<p><img src="../../media/614516847136653312_5.jpg" alt=""></p>
+<p><img src="../../media/614516847136653312_6.jpg" alt=""></p>
+<h2 id="回転">回転</h2>
+<p>回転ではスケッチを指定の軸に対して回転させてボディを作ることができます。</p>
+<p><img src="../../media/614516847136653312_7.jpg" alt=""></p>
+<p><img src="../../media/614516847136653312_8.jpg" alt=""></p>
+<h2 id="スイープ">スイープ</h2>
+<p>スイープは3次元のパスに沿って押し出す機能です。押し出しや回転ではできない曲がったものを作ることができます。</p>
+<p><img src="../../media/614516847136653312_9.jpg" alt=""></p>
+<p><img src="../../media/614516847136653312_10.jpg" alt=""></p>
+<p>さらにスイープを行う際にガイドレール(補助線)を追加すると、スイープしながら大きさを変えたりねじったりすることもできます。</p>
+<p><img src="../../media/614516847136653312_11.jpg" alt=""></p>
+<p><img src="../../media/614516847136653312_12.jpg" alt=""></p>
+<h2 id="フィレット面取りシェル">フィレット・面取り・シェル</h2>
+<p>フィレットは角に丸みをつける、面取りは角を切り落とす、シェルは中をくり抜く機能です。</p>
+<p><img src="../../media/614516847136653312_13.jpg" alt=""></p>
+<p><img src="../../media/614516847136653312_14.jpg" alt=""></p>
+<p><img src="../../media/614516847136653312_15.jpg" alt=""></p>
+<p><img src="../../media/614516847136653312_16.jpg" alt=""></p>
+<h2 id="平面の作成">平面の作成</h2>
+<p>スケッチを斜めの平面に作りたい、斜めで切り落としたいといったときは <strong>3点を通過する平面</strong>を定義して押し出しカットすればできます。</p>
+<p><img src="../../media/614516847136653312_17.jpg" alt=""></p>
+<p><img src="../../media/614516847136653312_18.jpg" alt=""></p>
+<h2 id="ミラー">ミラー</h2>
+<p>左右対称の形を作りたいときはミラー機能を使うと対称に複製できます。</p>
+<p><img src="../../media/614516847136653312_19.jpg" alt=""></p>
+<p><img src="../../media/614516847136653312_20.jpg" alt=""></p>
+<h2 id="stl形式で保存">STL形式で保存</h2>
+<p>3Dモデルを3Dプリントできる形式(STL)で出力するには<strong>STL形式で保存</strong>を呼び出せばよいのですが、
+ミラーを使った後のようにボディが複数ある場合は<strong>結合</strong>してから<strong>STL形式で出力</strong>してください。</p>
+<p>結合しないで出力するとスライサーがボディを別体だと認識してしまうため ミラー面で割れたり出力品質が下がったりする可能性があります。</p>
+<p><img src="../../media/614516847136653312_21.jpg" alt=""></p>
+<p><img src="../../media/614516847136653312_22.jpg" alt=""></p>
+<h1 id="最後に">最後に</h1>
+<p>Fusion 360 では特定のモードでしか表示されないメニューが結構あるので メニューがみつからないときは、違うモードに切り替わっている可能性があります。</p>
+<p>Fusion 360 ではスカルプトという機能を使って曲線の多い形状も作ることができるのですが、 慣れないと操作が難しいのでお勧めしません。</p>
+</section>
+
+  
+    
+  
+
+    
+  
+
+
+  <footer>
+    
+  </footer>
+</article>
+
+
+    </main><footer class="pt-5 pb-10 grid gap-3 sm:grid-cols-2">
+    <div class="text-xs font-semibold text-gray-500 order-2 sm:order-1">
+  © 2026 —
+  <a href="https://sokosun.github.io/">X に書ききれないことはここに</a> 
+  <span class="font-normal">with</span>
+  <a
+    href="https://github.com/nixentric/Lowkey-Hugo-Theme"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Lowkey
+  </a>
+</div>
+
+    <div class="order-1 sm:order-2">
+  <ul class="flex sm:justify-end gap-5">
+    
+    
+    <li>    
+      <a href="https://twitter.com/sokoX2" target="_blank" rel="me noopener noreferrer">X</a>
+    </li>
+    
+    <li>    
+      <a href="https://github.com/sokosun/" target="_blank" rel="me noopener noreferrer">GitHub</a>
+    </li>
+    
+    
+  </ul>
+</div>
+
+</footer></body>
+</html>

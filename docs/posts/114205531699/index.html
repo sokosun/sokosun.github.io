@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja-jp" class="scroll-smooth dark">
+  <head><meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fabtotum トラブルシューティング</title>
+<meta name="description" content="// このエントリは再構築されました
+FABtotum は Feeder が弱い？
+いろいろプリントしてみたところ、プリント途中にフィラメントが出てこなくなることが多発しました。">
+<link rel="canonical" href="https://sokosun.github.io/posts/114205531699/">
+<link rel="robots" href="/robots.txt" />
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+<link rel="icon" href="/favicon.ico" type="image/x-icon" /><link rel="stylesheet" href="https://sokosun.github.io/css/app.min.ed1412d7c21067b4979494ab480b7310154bb83a8e7b45ae299333e597a1977e.css" integrity="sha256-7RQS18IQZ7SXlJSrSAtzEBVLuDqOe0WuKZMz5Zehl34=" ><link rel="stylesheet" href="https://sokosun.github.io/css/user.css" >
+</head>
+
+  <body class="max-w-screen-md mx-auto px-2.5">
+    <div class="header">
+      <header class="flex flex-col sm:flex-row items-center gap-5 sm:gap-10 pt-16 py-12">
+   
+
+
+<div class="flex-none w-20 h-20 rounded-full overflow-hidden">
+  <a href="https://sokosun.github.io/">
+    <img
+      srcset="/img/avatar_hu_839faf938ca27a75.png 80w"
+      src="/img/avatar.png"
+      width="80"
+      height="80"
+      alt="X に書ききれないことはここに"
+    />
+  </a>
+</div>
+
+  
+  <div class="flex flex-col gap-5">
+    <a href="https://sokosun.github.io/">
+  <h1 id="site-title">X に書ききれないことはここに</h1>
+</a>
+ 
+    <nav>
+  <ul>
+     
+    
+    <li>
+      <a href="/" class="">
+        Home
+      </a>
+    </li>
+    
+    <li>
+      <a href="/posts" class="">
+        Posts
+      </a>
+    </li>
+    
+  </ul>
+</nav>
+
+  </div>
+</header>
+
+      <button class="toggle-theme" aria-label="Toggle Theme" title="Toggle Theme" onclick="toggleTheme()">
+  <span class="theme-icon light"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+</svg> </span>
+  <span class="theme-icon dark"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+</svg> </span>
+</button>
+
+<script>
+  function getPreferredTheme() {
+    const saved = sessionStorage.getItem('theme');
+    if (saved) return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme) {
+    const html = document.querySelector('html');
+
+    if (theme === 'light') {
+      html.classList.remove('dark');
+      document.querySelector('.theme-icon.light').style.display = 'none';
+      document.querySelector('.theme-icon.dark').style.display = 'block';
+    } else {
+      html.classList.add('dark');
+      document.querySelector('.theme-icon.dark').style.display = 'none';
+      document.querySelector('.theme-icon.light').style.display = 'block';
+    }
+  }
+
+  function toggleTheme() {
+    const current = document.querySelector('html').classList.contains('dark') ? 'dark' : 'light';
+    const next = current === 'light' ? 'dark' : 'light';
+    sessionStorage.setItem('theme', next);
+    applyTheme(next);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    applyTheme(getPreferredTheme());
+  });
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+    if (!sessionStorage.getItem('theme')) {
+      applyTheme(e.matches ? 'dark' : 'light');
+    }
+  });
+</script>
+    </div>
+  
+    <main id="content">
+
+<article class="flex flex-col gap-10">
+  <header class="flex flex-col gap-2">
+    <h2 class="title-large">Fabtotum トラブルシューティング</h2>
+
+    <div class="meta">
+      
+      <time datetime="2015-03-21 18:31:00 -0800 -0800" title='Sat, Mar 21, 2015, 6:31 PM -0800'>
+        21/03/2015 - Estimated reading time: 1 minutes
+      </time>
+
+       
+      
+    </div>
+  </header>
+
+  
+
+  <section><p>// このエントリは再構築されました</p>
+<h1 id="fabtotum-は-feeder-が弱い">FABtotum は Feeder が弱い？</h1>
+<p>いろいろプリントしてみたところ、プリント途中にフィラメントが出てこなくなることが多発しました。</p>
+<p>当初は温度設定が悪くてノズルが詰まってるのかと思っていたんですが、 ガイドチューブをエクストルーダから外してJOGでフィラメントを出そうとしても
+フィーダが空回りしてフィラメントが動かない状態で、 ノズルではなくフィーダに問題がありました。
+Forumを検索してみたところ、フィラメント送り出しの際に抵抗が大きいと そのようなことが起きやすいようです。</p>
+<p>発生しにくくするには</p>
+<ul>
+<li>ノズルとベッドの間隔を詰め過ぎない</li>
+<li>エクストルーダの温度を十分に上げる＆ファンを回す</li>
+<li>プリント速度を遅くし過ぎない</li>
+<li>フィーダ＋エクストルーダ間の抵抗を下げる<br>
+（フィーダユニットを分解して位置を変えるなど）</li>
+</ul>
+<p>とすればいいそうなのですが、 まだまともに動作する設定は未確認。</p>
+<p>参考： &lt;http://forum.fabtotum.cc/showthread.php?1708-Printer-does-not-print-
+feeder-quot-disengages-quot-filament-stops-extruding-head-
+clogged&amp;highlight=feed&gt;</p>
+<h1 id="フィラメントが出てこない">フィラメントが出てこない</h1>
+<p>Fabtotumのフィーダがdisengageする問題を解消するために吐出時の抵抗を下げる方法(具体的にはエクストルーダの温度を上げたり、吐出速度を上げたり
+)を試していたところ、またもやフィラメントが出てこなくなりました。</p>
+<p>いつもはここでフィーダがdisengageしているのですが、 今回ばかりはフィーダから空回りする音が聞こえていまして、
+どうもエクストルーダ側に問題が発生した模様。</p>
+<p>いつも通りフィラメントを一度抜いて、 ノズル内の溶けたフィラメントを上から針金で押し出そうとしたのですが、
+どうも溶けてないフィラメントが詰まってしまったようで にっちもさっちもいかなくなりました。</p>
+<p>仕方がないのでエクストルーダを分解してみてみると ジョイントの入り口にフィラメントが。</p>
+<p>エクストルーダの構成部品</p>
+<p><img src="media/115447007279_0.jpg" alt=""></p>
+<p>メインの基板</p>
+<p><img src="media/115447007279_1.jpg" alt=""></p>
+<p>ジョイント部分拡大</p>
+<p><img src="media/115447007279_2.jpg" alt=""></p>
+<p>ジョイントも外してみるとノズルの入り口にダマができていました。</p>
+<p><img src="media/115447007279_3.jpg" alt=""></p>
+<p>ノズルの入り口部分拡大</p>
+<p><img src="media/115447007279_4.jpg" alt=""></p>
+<p>これを引き抜いてようやく復旧。こんな形で詰まっていました。</p>
+<p><img src="media/115447007279_5.jpg" alt=""></p>
+<p>文章にするとこれだけなんですが、 エクストルーダのガワを止めているねじがタッピングなので結構固く、
+分解途中にねじをなめてしまい、ねじの滑り止め液を買いにいった関係で 復旧に2週間ほどかかってしまいました。</p>
+<p>エクストルーダの分解時にあると良いもの</p>
+<ul>
+<li>トルクスレンチ(T8, T10)</li>
+<li>ねじの滑り止め液</li>
+</ul>
+<h1 id="ようやくまともに動き始めた">ようやくまともに動き始めた</h1>
+<p>試行錯誤を繰り返して、なんとかプリントできるようになってきたので 得られた知見を箇条書きにしてみました。</p>
+<ul>
+<li>
+<p>(今使っているフィラメントは)200℃＋Fan100%固定(ここ重要)くらいが適温</p>
+</li>
+<li>
+<p>ノズルを熱した状態でフィラメントを送り込んだとき糸状になって出てくる程度が適温</p>
+</li>
+<li>
+<p>ノズル温度が高すぎるとフィラメントが出てくる際にノズルの表面に広がる<br>
+(はんだごてのこて先にはんだをのせたように広がる)</p>
+</li>
+<li>
+<p>温度が高い状態(220℃くらい)で運用すると焦げやすく、またノズルの手前で詰まりやすい</p>
+</li>
+<li>
+<p>エクストルーダ、ノズルまわりをクリーニングしてからトライすると比較的出力が安定し、ファーストレイヤーが不安定になる問題もクリーニングで解消した<br>
+(ファーストレイヤーの問題はFanも影響しているような気がする)</p>
+</li>
+<li>
+<p>InFill部分のプリント速度を落としてやると安定する印象</p>
+</li>
+<li>
+<p>ノズルをクリーニングする際はノズル入り口側のフィラメントを1.7mm程度の針金を使って取り除いたあと、エクストルーダをJOGで180℃程度まで暖めてから取り外し、ピンバイスと0.3mmドリルor針金をノズルの先から突っ込んでやると簡単</p>
+</li>
+<li>
+<p>頻繁にトラベル(フィラメントを出力せずにエクストルーダが移動する)状態が発生するときにFeederのerode問題が発生しているような気がする</p>
+</li>
+</ul>
+<p>erode問題の詳細<br>
+&lt;http://forum.fabtotum.cc/showthread.php?1708-Printer-does-not-print-feeder-
+quot-disengages-quot-filament-stops-extruding-head-clogged&amp;highlight=erode&gt;</p>
+<p>いろいろ試して一番大きかったのは、同じ温度でもFan70%とFan100%では 温度分布が異なるためか安定感が違うということでした。</p>
+<p>推測ですが、同じ200℃設定でもFanが強いほうが 高温の(フィラメントが柔らかくなる)範囲が狭くなります。
+その結果ノズルからフィラメントを押し出すために必要な圧力が低くなるので フィーダのdisengage問題が落ち着いたようです。</p>
+<p>これ以上やるならフィーダの分解＋改造が必要なので、とりあえずこの設定で運用を続けてみます。</p>
+</section>
+
+  
+    
+  
+
+    
+  
+
+
+  <footer>
+    
+  </footer>
+</article>
+
+
+    </main><footer class="pt-5 pb-10 grid gap-3 sm:grid-cols-2">
+    <div class="text-xs font-semibold text-gray-500 order-2 sm:order-1">
+  © 2026 —
+  <a href="https://sokosun.github.io/">X に書ききれないことはここに</a> 
+  <span class="font-normal">with</span>
+  <a
+    href="https://github.com/nixentric/Lowkey-Hugo-Theme"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Lowkey
+  </a>
+</div>
+
+    <div class="order-1 sm:order-2">
+  <ul class="flex sm:justify-end gap-5">
+    
+    
+    <li>    
+      <a href="https://twitter.com/sokoX2" target="_blank" rel="me noopener noreferrer">X</a>
+    </li>
+    
+    <li>    
+      <a href="https://github.com/sokosun/" target="_blank" rel="me noopener noreferrer">GitHub</a>
+    </li>
+    
+    
+  </ul>
+</div>
+
+</footer></body>
+</html>

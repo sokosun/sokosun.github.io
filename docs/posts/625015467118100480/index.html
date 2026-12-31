@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja-jp" class="scroll-smooth dark">
+  <head><meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2020年7月のUSBメモリ事情</title>
+<meta name="description" content="概要
+現在市場に出回っているUSBメモリは書き込み速度がピンキリで 64GBの容量なのに書き込み速度 5MB/s のような使い物にならないレベルのものがあります。">
+<link rel="canonical" href="https://sokosun.github.io/posts/625015467118100480/">
+<link rel="robots" href="/robots.txt" />
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+<link rel="icon" href="/favicon.ico" type="image/x-icon" /><link rel="stylesheet" href="https://sokosun.github.io/css/app.min.ed1412d7c21067b4979494ab480b7310154bb83a8e7b45ae299333e597a1977e.css" integrity="sha256-7RQS18IQZ7SXlJSrSAtzEBVLuDqOe0WuKZMz5Zehl34=" ><link rel="stylesheet" href="https://sokosun.github.io/css/user.css" >
+</head>
+
+  <body class="max-w-screen-md mx-auto px-2.5">
+    <div class="header">
+      <header class="flex flex-col sm:flex-row items-center gap-5 sm:gap-10 pt-16 py-12">
+   
+
+
+<div class="flex-none w-20 h-20 rounded-full overflow-hidden">
+  <a href="https://sokosun.github.io/">
+    <img
+      srcset="/img/avatar_hu_839faf938ca27a75.png 80w"
+      src="/img/avatar.png"
+      width="80"
+      height="80"
+      alt="X に書ききれないことはここに"
+    />
+  </a>
+</div>
+
+  
+  <div class="flex flex-col gap-5">
+    <a href="https://sokosun.github.io/">
+  <h1 id="site-title">X に書ききれないことはここに</h1>
+</a>
+ 
+    <nav>
+  <ul>
+     
+    
+    <li>
+      <a href="/" class="">
+        Home
+      </a>
+    </li>
+    
+    <li>
+      <a href="/posts" class="">
+        Posts
+      </a>
+    </li>
+    
+  </ul>
+</nav>
+
+  </div>
+</header>
+
+      <button class="toggle-theme" aria-label="Toggle Theme" title="Toggle Theme" onclick="toggleTheme()">
+  <span class="theme-icon light"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+</svg> </span>
+  <span class="theme-icon dark"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+</svg> </span>
+</button>
+
+<script>
+  function getPreferredTheme() {
+    const saved = sessionStorage.getItem('theme');
+    if (saved) return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme) {
+    const html = document.querySelector('html');
+
+    if (theme === 'light') {
+      html.classList.remove('dark');
+      document.querySelector('.theme-icon.light').style.display = 'none';
+      document.querySelector('.theme-icon.dark').style.display = 'block';
+    } else {
+      html.classList.add('dark');
+      document.querySelector('.theme-icon.dark').style.display = 'none';
+      document.querySelector('.theme-icon.light').style.display = 'block';
+    }
+  }
+
+  function toggleTheme() {
+    const current = document.querySelector('html').classList.contains('dark') ? 'dark' : 'light';
+    const next = current === 'light' ? 'dark' : 'light';
+    sessionStorage.setItem('theme', next);
+    applyTheme(next);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    applyTheme(getPreferredTheme());
+  });
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+    if (!sessionStorage.getItem('theme')) {
+      applyTheme(e.matches ? 'dark' : 'light');
+    }
+  });
+</script>
+    </div>
+  
+    <main id="content">
+
+<article class="flex flex-col gap-10">
+  <header class="flex flex-col gap-2">
+    <h2 class="title-large">2020年7月のUSBメモリ事情</h2>
+
+    <div class="meta">
+      
+      <time datetime="2020-07-29 22:19:58 &#43;0000 UTC" title='Wed, Jul 29, 2020, 10:19 PM UTC'>
+        29/07/2020 - Estimated reading time: 2 minutes
+      </time>
+
+       
+      
+    </div>
+  </header>
+
+  
+
+  <section><h1 id="概要">概要</h1>
+<p>現在市場に出回っているUSBメモリは書き込み速度がピンキリで 64GBの容量なのに書き込み速度 5MB/s のような使い物にならないレベルのものがあります。</p>
+<p>そこで、書き込み速度を中心に現行品の情報を調べてみました。なお、モデルチェンジで(同型番のまま)書き込み速度が低下することもあるので、実際の情報は異なる可能性があります。</p>
+<h1 id="個人的な前提">個人的な前提</h1>
+<p>USBメモリは容量が大きいものの方が高速な傾向がありますが、私はブータブルUSB、もしくは小容量のファイルコピーにしか使わないので32GBで十分と考えています。</p>
+<p>// ブータブルUSBは32GB以上あっても意味がないことが多い(Windows純正のFAT32フォーマッタが上限32GB)</p>
+<p>また信頼性もそこまで気にしません。実際 Sandisk や Samsung の純正品でも壊れるときは壊れますし、コネクタがもげるような物理故障もままあります。そもそも信頼性を求めるなら別のストレージを使います。</p>
+<h1 id="リスト">リスト</h1>
+<p>買える USB 3.0/3.1 32GB モデルを実勢価格・シーケンシャル速度[MB/s]とともに並べました。なお ※ありは実測値、なしは公称値。</p>
+<h3 id="sandisk">Sandisk</h3>
+<p>Ultra Fit は 64GB でも $11</p>
+<ul>
+<li>$8 Ultra R160/W40</li>
+<li>$8 Ultra Fit R130/W60</li>
+</ul>
+<h3 id="western-digital">Western Digital</h3>
+<p>Sandisk Cruzer Glide の色違い？ブランド展開の意図がよく分からない。</p>
+<ul>
+<li>$6 easystore R38/W17※</li>
+</ul>
+<h3 id="samsung">Samsung</h3>
+<p>microSD なら Sandisk よりもお買い得感があるが、USBメモリは逆。</p>
+<ul>
+<li>$9.5 Samsung BAR Plus R220/W25※</li>
+</ul>
+<h3 id="pny">PNY</h3>
+<p>128GB 以上でないと速くないっぽい</p>
+<ul>
+<li>$8 Elite Turbo Attache 4 R133/W20</li>
+</ul>
+<h3 id="lexar">Lexar</h3>
+<p>今はLongsysのブランド。結構速いラインナップがある。</p>
+<ul>
+<li>$9 JumpDrive S75 R150/W60</li>
+</ul>
+<h3 id="team">Team</h3>
+<ul>
+<li>$7.5 T183 R85/W20</li>
+<li>$8 C162 R90/W35</li>
+<li>$7 C201 R90/W35</li>
+</ul>
+<h3 id="adata">Adata</h3>
+<p>S102 Proは実測で速い個体(W50+)もあるっぽい。</p>
+<ul>
+<li>$7.5 S102 Pro Advanced R100/W25</li>
+</ul>
+<h3 id="verbatim">Verbatim</h3>
+<p>今はCMCのブランドになった？</p>
+<ul>
+<li>$10 Store &rsquo;n&rsquo; Go V3 R90/W25</li>
+</ul>
+<h1 id="買ってみた">買ってみた</h1>
+<p>さて、ここまで書いておいてナンですが Gigastone TE-U332GBX2-R (R90/W45) を買ってみました。32GB 2本で $13。
+というのも、Amazonだと$25以上無料配達＆配達2週間、Staplesだと全て無料配達＆翌日配達だったので。</p>
+<p><img src="../../media/625015467118100480_0.jpg" alt=""></p>
+<p><img src="../../media/625015467118100480_1.jpg" alt=""></p>
+<p>実測を取ってみると書き込み 30MB/s は出たのでヨシ。とはいえこの2本違うチップ積んでるんじゃねという結果。さすがおみくじ Gigastone（？</p>
+<pre><code>	------------------------------------------------------------------------------
+	CrystalDiskMark 7.0.0 x64 (C) 2007-2019 hiyohiyo
+	                                  Crystal Dew World: https://crystalmark.info/
+	------------------------------------------------------------------------------
+	* MB/s = 1,000,000 bytes/s [SATA/600 = 600,000,000 bytes/s]
+	* KB = 1000 bytes, KiB = 1024 bytes
+	
+	[Read]
+	Sequential 1MiB (Q=  8, T= 1):    98.365 MB/s [     93.8 IOPS] 
+	Sequential 1MiB (Q=  1, T= 1):    98.990 MB/s [     94.4 IOPS] 
+	    Random 4KiB (Q= 32, T=16):     5.656 MB/s [   1380.9 IOPS] 
+	    Random 4KiB (Q=  1, T= 1):     5.450 MB/s [   1330.6 IOPS] 
+	
+	[Write]
+	Sequential 1MiB (Q=  8, T= 1):    33.136 MB/s [     31.6 IOPS] 
+	Sequential 1MiB (Q=  1, T= 1):    28.941 MB/s [     27.6 IOPS] 
+	    Random 4KiB (Q= 32, T=16):     0.710 MB/s [    173.3 IOPS] 
+	    Random 4KiB (Q=  1, T= 1):     0.622 MB/s [    151.9 IOPS] 
+	
+	Profile: Default
+	   Test: 1 GiB (x5) [Interval: 5 sec] &lt;defaultaffinity&gt;
+	     OS: Windows 10 Professional [10.0 Build 18363] (x64)
+	Comment: Gigastone TE-U332GBX2-R USB3.0 FLASH DRIVE 32GB (白)
+</code></pre>
+<p>なぜか黒のほうが速い</p>
+<pre><code>	------------------------------------------------------------------------------
+	CrystalDiskMark 7.0.0 x64 (C) 2007-2019 hiyohiyo
+	                                  Crystal Dew World: https://crystalmark.info/
+	------------------------------------------------------------------------------
+	* MB/s = 1,000,000 bytes/s [SATA/600 = 600,000,000 bytes/s]
+	* KB = 1000 bytes, KiB = 1024 bytes
+	
+	[Read]
+	Sequential 1MiB (Q=  8, T= 1):   110.937 MB/s [    105.8 IOPS] 
+	Sequential 1MiB (Q=  1, T= 1):   111.157 MB/s [    106.0 IOPS] 
+	    Random 4KiB (Q= 32, T=16):     7.396 MB/s [   1805.7 IOPS] 
+	    Random 4KiB (Q=  1, T= 1):     6.213 MB/s [   1516.8 IOPS] 
+	
+	[Write]
+	Sequential 1MiB (Q=  8, T= 1):    41.312 MB/s [     39.4 IOPS] 
+	Sequential 1MiB (Q=  1, T= 1):    40.268 MB/s [     38.4 IOPS] 
+	    Random 4KiB (Q= 32, T=16):     1.274 MB/s [    311.0 IOPS] 
+	    Random 4KiB (Q=  1, T= 1):     1.048 MB/s [    255.9 IOPS] 
+	
+	Profile: Default
+	   Test: 1 GiB (x5) [Interval: 5 sec] &lt;defaultaffinity&gt;
+	     OS: Windows 10 Professional [10.0 Build 18363] (x64)
+	Comment: Gigastone TE-U332GBX2-R USB3.0 FLASH DRIVE 32GB (黒)
+</code></pre>
+<p>特に急がないなら Sandisk Ultra Fit を選ぶのが安牌だと思います。Sandiskは地味に4K速いし。(でも小さいのは取り外ししにくいんだよな・・・</p>
+</section>
+
+  
+    
+  
+
+    
+  
+
+
+  <footer>
+    
+  </footer>
+</article>
+
+
+    </main><footer class="pt-5 pb-10 grid gap-3 sm:grid-cols-2">
+    <div class="text-xs font-semibold text-gray-500 order-2 sm:order-1">
+  © 2026 —
+  <a href="https://sokosun.github.io/">X に書ききれないことはここに</a> 
+  <span class="font-normal">with</span>
+  <a
+    href="https://github.com/nixentric/Lowkey-Hugo-Theme"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Lowkey
+  </a>
+</div>
+
+    <div class="order-1 sm:order-2">
+  <ul class="flex sm:justify-end gap-5">
+    
+    
+    <li>    
+      <a href="https://twitter.com/sokoX2" target="_blank" rel="me noopener noreferrer">X</a>
+    </li>
+    
+    <li>    
+      <a href="https://github.com/sokosun/" target="_blank" rel="me noopener noreferrer">GitHub</a>
+    </li>
+    
+    
+  </ul>
+</div>
+
+</footer></body>
+</html>

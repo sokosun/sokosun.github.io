@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ja-jp" class="scroll-smooth dark">
+  <head><meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+<meta name="description" content="">
+<link rel="canonical" href="https://sokosun.github.io/posts/">
+<link rel="robots" href="/robots.txt" />
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+<link rel="icon" href="/favicon.ico" type="image/x-icon" /><link rel="stylesheet" href="https://sokosun.github.io/css/app.min.ed1412d7c21067b4979494ab480b7310154bb83a8e7b45ae299333e597a1977e.css" integrity="sha256-7RQS18IQZ7SXlJSrSAtzEBVLuDqOe0WuKZMz5Zehl34=" ><link rel="stylesheet" href="https://sokosun.github.io/css/user.css" >
+</head>
+
+  <body class="max-w-screen-md mx-auto px-2.5">
+    <div class="header">
+      <header class="flex flex-col sm:flex-row items-center gap-5 sm:gap-10 pt-16 py-12">
+   
+
+
+<div class="flex-none w-20 h-20 rounded-full overflow-hidden">
+  <a href="https://sokosun.github.io/">
+    <img
+      srcset="/img/avatar_hu_839faf938ca27a75.png 80w"
+      src="/img/avatar.png"
+      width="80"
+      height="80"
+      alt="X に書ききれないことはここに"
+    />
+  </a>
+</div>
+
+  
+  <div class="flex flex-col gap-5">
+    <a href="https://sokosun.github.io/">
+  <h1 id="site-title">X に書ききれないことはここに</h1>
+</a>
+ 
+    <nav>
+  <ul>
+     
+    
+    <li>
+      <a href="/" class="">
+        Home
+      </a>
+    </li>
+    
+    <li>
+      <a href="/posts" class=" active ">
+        Posts
+      </a>
+    </li>
+    
+  </ul>
+</nav>
+
+  </div>
+</header>
+
+      <button class="toggle-theme" aria-label="Toggle Theme" title="Toggle Theme" onclick="toggleTheme()">
+  <span class="theme-icon light"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+</svg> </span>
+  <span class="theme-icon dark"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+</svg> </span>
+</button>
+
+<script>
+  function getPreferredTheme() {
+    const saved = sessionStorage.getItem('theme');
+    if (saved) return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme) {
+    const html = document.querySelector('html');
+
+    if (theme === 'light') {
+      html.classList.remove('dark');
+      document.querySelector('.theme-icon.light').style.display = 'none';
+      document.querySelector('.theme-icon.dark').style.display = 'block';
+    } else {
+      html.classList.add('dark');
+      document.querySelector('.theme-icon.dark').style.display = 'none';
+      document.querySelector('.theme-icon.light').style.display = 'block';
+    }
+  }
+
+  function toggleTheme() {
+    const current = document.querySelector('html').classList.contains('dark') ? 'dark' : 'light';
+    const next = current === 'light' ? 'dark' : 'light';
+    sessionStorage.setItem('theme', next);
+    applyTheme(next);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    applyTheme(getPreferredTheme());
+  });
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+    if (!sessionStorage.getItem('theme')) {
+      applyTheme(e.matches ? 'dark' : 'light');
+    }
+  });
+</script>
+    </div>
+  
+    <main id="content">
+
+
+
+
+<div class="flex flex-col gap-1">
+  <h1 class="text-2xl font-extrabold">
+    
+      
+      
+    </h1>
+  
+  
+</div>
+
+<section class="flex flex-col gap-10">
+  
+    <article class="flex flex-col gap-1">
+  <h1>
+    <a href="https://sokosun.github.io/posts/20240811_vasemode/">花瓶モード条件出し</a>
+  </h1>
+  
+  <span class="date">
+    <time datetime="2024-08-11 16:31:28 &#43;0900 JST" title='Sun, Aug 11, 2024, 4:31 PM JST'>
+      11/08/2024
+    </time>
+  </span>
+
+  <div class="description">
+    
+      <h1 id="概要">概要</h1>
+<p>Simplify3D v5.1.2 の vase mode (花瓶モード)を使用して綺麗に印刷できる形状を確認したのでその記録。</p>
+    
+  </div>
+
+  <div class="mt-2">
+    <a class="read-more" href="https://sokosun.github.io/posts/20240811_vasemode/">
+      Read more
+      <span class="w-4 h-4 stroke-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+</svg>
+
+      </span>
+    </a>
+  </div>
+</article>
+
+  
+    <article class="flex flex-col gap-1">
+  <h1>
+    <a href="https://sokosun.github.io/posts/20240725_cable_release_for_android/">Android用ケーブルレリーズ</a>
+  </h1>
+  
+  <span class="date">
+    <time datetime="2024-07-25 22:02:15 &#43;0900 JST" title='Thu, Jul 25, 2024, 10:02 PM JST'>
+      25/07/2024
+    </time>
+  </span>
+
+  <div class="description">
+    
+      <h1 id="概要">概要</h1>
+<p>Android のカメラを遠隔操作するために ATOMS3 を使用して USB 接続のケーブルレリーズを作った話</p>
+    
+  </div>
+
+  <div class="mt-2">
+    <a class="read-more" href="https://sokosun.github.io/posts/20240725_cable_release_for_android/">
+      Read more
+      <span class="w-4 h-4 stroke-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+</svg>
+
+      </span>
+    </a>
+  </div>
+</article>
+
+  
+    <article class="flex flex-col gap-1">
+  <h1>
+    <a href="https://sokosun.github.io/posts/20240703_schubelt/">エジソンラボ シューベルト</a>
+  </h1>
+  
+  <span class="date">
+    <time datetime="2024-07-03 14:06:15 &#43;0900 JST" title='Wed, Jul 3, 2024, 2:06 PM JST'>
+      03/07/2024
+    </time>
+  </span>
+
+  <div class="description">
+    
+      <h1 id="概要">概要</h1>
+<p><a href="https://edison-lab.net/">Edison Lab</a> の SchuBelt Lサイズ(2023) \13100.- を買ってみたので、そのレビュー。</p>
+    
+  </div>
+
+  <div class="mt-2">
+    <a class="read-more" href="https://sokosun.github.io/posts/20240703_schubelt/">
+      Read more
+      <span class="w-4 h-4 stroke-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+</svg>
+
+      </span>
+    </a>
+  </div>
+</article>
+
+  
+    <article class="flex flex-col gap-1">
+  <h1>
+    <a href="https://sokosun.github.io/posts/20240620_tangle_teezer_handle/">タングルティーザー用持ち手制作記録</a>
+  </h1>
+  
+  <span class="date">
+    <time datetime="2024-06-20 18:54:19 &#43;0900 JST" title='Thu, Jun 20, 2024, 6:54 PM JST'>
+      20/06/2024
+    </time>
+  </span>
+
+  <div class="description">
+    
+      <h1 id="概要">概要</h1>
+<p>タングルティーザー（ザ・オリジナル）用持ち手の制作記録。主にワークフロー。</p>
+<h1 id="はじめに">はじめに</h1>
+<p>タングルティーザーという絡みにくいことで有名なヘアブラシがあるのですが、標準品（ザ・オリジナル）は滑りやすい形状・材質のため使用中にすっぽ抜けることがあり不満に思っていたので持ち手を制作することにしました。なお、現在は持ち手つきモデルが存在するので、新規購入するならそちらをお勧めします。</p>
+<h1 id="完成品">完成品</h1>
+<p><img src="../../media/tangle_teezer_handle_0.jpg" alt=""></p>
+    
+  </div>
+
+  <div class="mt-2">
+    <a class="read-more" href="https://sokosun.github.io/posts/20240620_tangle_teezer_handle/">
+      Read more
+      <span class="w-4 h-4 stroke-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+</svg>
+
+      </span>
+    </a>
+  </div>
+</article>
+
+  
+    <article class="flex flex-col gap-1">
+  <h1>
+    <a href="https://sokosun.github.io/posts/20240620_hairclip_for_cosplay/">コスプレ用ヘアクリップ設計</a>
+  </h1>
+  
+  <span class="date">
+    <time datetime="2024-06-20 11:15:01 &#43;0900 JST" title='Thu, Jun 20, 2024, 11:15 AM JST'>
+      20/06/2024
+    </time>
+  </span>
+
+  <div class="description">
+    
+      <h1 id="概要">概要</h1>
+<p>コスプレ用にヘアクリップを3Dプリントで制作した際に、簡単な固定方法を検討して追い込んだ形状の記録。</p>
+<h1 id="固定方法検討">固定方法検討</h1>
+<p>100g 程度のそこそこ重いヘアクリップを滑り落ちないように固定したかったので、バネを仕込んだり、レンズの絞りみたいな構造で挟み込んだりすることを考えたのですが、設計が面倒なので既成ヘアクリップと合体させる方向で進めました。</p>
+    
+  </div>
+
+  <div class="mt-2">
+    <a class="read-more" href="https://sokosun.github.io/posts/20240620_hairclip_for_cosplay/">
+      Read more
+      <span class="w-4 h-4 stroke-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+</svg>
+
+      </span>
+    </a>
+  </div>
+</article>
+
+  
+    <article class="flex flex-col gap-1">
+  <h1>
+    <a href="https://sokosun.github.io/posts/20240217_s3d_custom_support/">Simplify3D でツリーサポート</a>
+  </h1>
+  
+  <span class="date">
+    <time datetime="2024-02-17 15:54:13 &#43;0900 JST" title='Sat, Feb 17, 2024, 3:54 PM JST'>
+      17/02/2024
+    </time>
+  </span>
+
+  <div class="description">
+    
+      <h1 id="概要">概要</h1>
+<p>Simplify3D にあるカスタムサポート機能を使って手動でツリーサポートを設定するためのメモ</p>
+<h1 id="はじめに">はじめに</h1>
+<p>最近のスライサーにはサポート形状を工夫することによってモデルとの接点を減らし造形物の表面を綺麗にすることができる、ツリーサポートやオーガニックサポートと呼ばれる機能が搭載されています。Simplify3D V5 にはこの機能がないのですが、手動でサポート作ってカスタムサポート機能使えば似たようなことができるっぽかったので試してみました。（例によって検索しても出てこないんですね、これが）</p>
+    
+  </div>
+
+  <div class="mt-2">
+    <a class="read-more" href="https://sokosun.github.io/posts/20240217_s3d_custom_support/">
+      Read more
+      <span class="w-4 h-4 stroke-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+</svg>
+
+      </span>
+    </a>
+  </div>
+</article>
+
+  
+    <article class="flex flex-col gap-1">
+  <h1>
+    <a href="https://sokosun.github.io/posts/20240205_simplify3d_v5/">Simplify3D v5.1.2</a>
+  </h1>
+  
+  <span class="date">
+    <time datetime="2024-02-05 14:50:04 &#43;0900 JST" title='Mon, Feb 5, 2024, 2:50 PM JST'>
+      05/02/2024
+    </time>
+  </span>
+
+  <div class="description">
+    
+      <h1 id="概要">概要</h1>
+<p>Creality K1 と一緒に使用している Simplify3D の設定に関するメモ</p>
+    
+  </div>
+
+  <div class="mt-2">
+    <a class="read-more" href="https://sokosun.github.io/posts/20240205_simplify3d_v5/">
+      Read more
+      <span class="w-4 h-4 stroke-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+</svg>
+
+      </span>
+    </a>
+  </div>
+</article>
+
+  
+    <article class="flex flex-col gap-1">
+  <h1>
+    <a href="https://sokosun.github.io/posts/20240203_stl_modification/">3Dプリントのためのモデル修正</a>
+  </h1>
+  
+  <span class="date">
+    <time datetime="2024-02-03 16:23:14 &#43;0900 JST" title='Sat, Feb 3, 2024, 4:23 PM JST'>
+      03/02/2024
+    </time>
+  </span>
+
+  <div class="description">
+    
+      <h1 id="概要">概要</h1>
+<p>STL ファイルを Fusion360 にインポート・加工してエクスポートする手順について</p>
+    
+  </div>
+
+  <div class="mt-2">
+    <a class="read-more" href="https://sokosun.github.io/posts/20240203_stl_modification/">
+      Read more
+      <span class="w-4 h-4 stroke-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+</svg>
+
+      </span>
+    </a>
+  </div>
+</article>
+
+  
+    <article class="flex flex-col gap-1">
+  <h1>
+    <a href="https://sokosun.github.io/posts/20240201_creality_k1/">Creality K1</a>
+  </h1>
+  
+  <span class="date">
+    <time datetime="2024-02-01 16:33:38 &#43;0900 JST" title='Thu, Feb 1, 2024, 4:33 PM JST'>
+      01/02/2024
+    </time>
+  </span>
+
+  <div class="description">
+    
+      <h1 id="概要">概要</h1>
+<p>Creality K1 の初期設定関連のメモ</p>
+<h1 id="はじめに">はじめに</h1>
+<p>ブラックフライデーセールで Creality K1 を買って使ってみたところ、初期ロットから改良されているにもかかわらず、気になる点がいくつかあったのでメモを残しておきます。なお reddit にも似たようなものがあります</p>
+    
+  </div>
+
+  <div class="mt-2">
+    <a class="read-more" href="https://sokosun.github.io/posts/20240201_creality_k1/">
+      Read more
+      <span class="w-4 h-4 stroke-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+</svg>
+
+      </span>
+    </a>
+  </div>
+</article>
+
+  
+    <article class="flex flex-col gap-1">
+  <h1>
+    <a href="https://sokosun.github.io/posts/20240124_virtual_mouse/">仮想マウスで EOS Utility を叩く</a>
+  </h1>
+  
+  <span class="date">
+    <time datetime="2024-01-24 15:18:38 &#43;0900 JST" title='Wed, Jan 24, 2024, 3:18 PM JST'>
+      24/01/2024
+    </time>
+  </span>
+
+  <div class="description">
+    
+      <h1 id="概要">概要</h1>
+<p>AtomS3 Lite を使用して作った仮想マウスデバイスで EOS Utility のシャッターボタンを自動クリックしてみた記録</p>
+    
+  </div>
+
+  <div class="mt-2">
+    <a class="read-more" href="https://sokosun.github.io/posts/20240124_virtual_mouse/">
+      Read more
+      <span class="w-4 h-4 stroke-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+</svg>
+
+      </span>
+    </a>
+  </div>
+</article>
+
+  
+</section>
+
+
+  
+
+<div class="pb-10 grid grid-cols-2 font-semibold">
+  
+  <div>
+    
+      <a href="/posts/" class="pagination-button">
+        <span class="h-4 w-4 stroke-2"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+</svg>
+ </span>
+        Newer Posts
+      </a>
+    
+  </div>
+
+  
+  <div class="flex justify-end">
+    
+      <a href="/posts/page/3/" class="pagination-button">
+        Older Posts
+        <span class="h-4 w-4 stroke-2"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+</svg>
+ </span>
+      </a>
+    
+  </div>
+</div>
+
+
+
+
+    </main><footer class="pt-5 pb-10 grid gap-3 sm:grid-cols-2">
+    <div class="text-xs font-semibold text-gray-500 order-2 sm:order-1">
+  © 2026 —
+  <a href="https://sokosun.github.io/">X に書ききれないことはここに</a> 
+  <span class="font-normal">with</span>
+  <a
+    href="https://github.com/nixentric/Lowkey-Hugo-Theme"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Lowkey
+  </a>
+</div>
+
+    <div class="order-1 sm:order-2">
+  <ul class="flex sm:justify-end gap-5">
+    
+    
+    <li>    
+      <a href="https://twitter.com/sokoX2" target="_blank" rel="me noopener noreferrer">X</a>
+    </li>
+    
+    <li>    
+      <a href="https://github.com/sokosun/" target="_blank" rel="me noopener noreferrer">GitHub</a>
+    </li>
+    
+    
+  </ul>
+</div>
+
+</footer></body>
+</html>

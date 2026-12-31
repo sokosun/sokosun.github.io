@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja-jp" class="scroll-smooth dark">
+  <head><meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>低背CPUクーラー選び(65～75mm厚、AM4対応、空冷)</title>
+<meta name="description" content="概要
+低背CPUクーラーに関して調べたのでそのまとめ。
+結論としてはデカいヒートシンクのクーラーは冷えるが、サイズが120mm角を超えるなら干渉しないか確認が必要。
+背景
+Ryzen 3000 シリーズでミニPCを自作するにあたり 「ターボを活かすならTDP 95WのCPU積んだ方が良いかもしれない※ すると Noctua
+NH-L9x65 では冷却能力不足になりそうだ」 と思ったので冷却能力の高い低背CPUクーラー(65～75mm厚)を調べました。">
+<link rel="canonical" href="https://sokosun.github.io/posts/181747903449/">
+<link rel="robots" href="/robots.txt" />
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+<link rel="icon" href="/favicon.ico" type="image/x-icon" /><link rel="stylesheet" href="https://sokosun.github.io/css/app.min.ed1412d7c21067b4979494ab480b7310154bb83a8e7b45ae299333e597a1977e.css" integrity="sha256-7RQS18IQZ7SXlJSrSAtzEBVLuDqOe0WuKZMz5Zehl34=" ><link rel="stylesheet" href="https://sokosun.github.io/css/user.css" >
+</head>
+
+  <body class="max-w-screen-md mx-auto px-2.5">
+    <div class="header">
+      <header class="flex flex-col sm:flex-row items-center gap-5 sm:gap-10 pt-16 py-12">
+   
+
+
+<div class="flex-none w-20 h-20 rounded-full overflow-hidden">
+  <a href="https://sokosun.github.io/">
+    <img
+      srcset="/img/avatar_hu_839faf938ca27a75.png 80w"
+      src="/img/avatar.png"
+      width="80"
+      height="80"
+      alt="X に書ききれないことはここに"
+    />
+  </a>
+</div>
+
+  
+  <div class="flex flex-col gap-5">
+    <a href="https://sokosun.github.io/">
+  <h1 id="site-title">X に書ききれないことはここに</h1>
+</a>
+ 
+    <nav>
+  <ul>
+     
+    
+    <li>
+      <a href="/" class="">
+        Home
+      </a>
+    </li>
+    
+    <li>
+      <a href="/posts" class="">
+        Posts
+      </a>
+    </li>
+    
+  </ul>
+</nav>
+
+  </div>
+</header>
+
+      <button class="toggle-theme" aria-label="Toggle Theme" title="Toggle Theme" onclick="toggleTheme()">
+  <span class="theme-icon light"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+</svg> </span>
+  <span class="theme-icon dark"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+</svg> </span>
+</button>
+
+<script>
+  function getPreferredTheme() {
+    const saved = sessionStorage.getItem('theme');
+    if (saved) return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme) {
+    const html = document.querySelector('html');
+
+    if (theme === 'light') {
+      html.classList.remove('dark');
+      document.querySelector('.theme-icon.light').style.display = 'none';
+      document.querySelector('.theme-icon.dark').style.display = 'block';
+    } else {
+      html.classList.add('dark');
+      document.querySelector('.theme-icon.dark').style.display = 'none';
+      document.querySelector('.theme-icon.light').style.display = 'block';
+    }
+  }
+
+  function toggleTheme() {
+    const current = document.querySelector('html').classList.contains('dark') ? 'dark' : 'light';
+    const next = current === 'light' ? 'dark' : 'light';
+    sessionStorage.setItem('theme', next);
+    applyTheme(next);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    applyTheme(getPreferredTheme());
+  });
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+    if (!sessionStorage.getItem('theme')) {
+      applyTheme(e.matches ? 'dark' : 'light');
+    }
+  });
+</script>
+    </div>
+  
+    <main id="content">
+
+<article class="flex flex-col gap-10">
+  <header class="flex flex-col gap-2">
+    <h2 class="title-large">低背CPUクーラー選び(65～75mm厚、AM4対応、空冷)</h2>
+
+    <div class="meta">
+      
+      <time datetime="2019-01-06 17:16:00 -0800 -0800" title='Sun, Jan 6, 2019, 5:16 PM -0800'>
+        06/01/2019 - Estimated reading time: 1 minutes
+      </time>
+
+       
+      
+    </div>
+  </header>
+
+  
+
+  <section><h3 id="概要">概要</h3>
+<p>低背CPUクーラーに関して調べたのでそのまとめ。
+結論としてはデカいヒートシンクのクーラーは冷えるが、サイズが120mm角を超えるなら干渉しないか確認が必要。</p>
+<h3 id="背景">背景</h3>
+<p>Ryzen 3000 シリーズでミニPCを自作するにあたり 「ターボを活かすならTDP 95WのCPU積んだ方が良いかもしれない※ すると Noctua
+NH-L9x65 では冷却能力不足になりそうだ」 と思ったので冷却能力の高い低背CPUクーラー(65～75mm厚)を調べました。</p>
+<p>※ Ryzen 7 1700 (TDP 65W) はTDPが低いせいか冷却十分でも ターボの動作周波数が安定しないという記事をみつけたのと、
+シングルスレッド性能で Ryzen 5 3600X (TDP 95W、ターボ4.8GHz) が良さそうだからです。</p>
+<h3 id="cpuクーラー候補">CPUクーラー候補</h3>
+<ul>
+<li>Reeven RC-1206 Steropes (60mm厚) (<a href="http://www.reeven.com/steropes-rc-1206">http://www.reeven.com/steropes-rc-1206</a>)</li>
+<li>Noctua NH-L9x65 (65mm厚) (<a href="https://noctua.at/en/nh-l9x65">https://noctua.at/en/nh-l9x65</a>)</li>
+<li>Thermalright AXP-100H Muscle (65mm厚) (<a href="http://thermalright.com/product/axp-100h-muscle/">http://thermalright.com/product/axp-100h-muscle/</a>)</li>
+<li>Raijintek Pallas (68mm厚) (<a href="http://www.raijintek.com/jp/products_detail.php?ProductID=9">http://www.raijintek.com/jp/products_detail.php?ProductID=9</a>)</li>
+<li>Noctua NH-L12S (70mm厚) (<a href="https://noctua.at/en/nh-l12">https://noctua.at/en/nh-l12</a>)</li>
+<li>Thermalright AXP-200 Muscle (73mm厚) (<a href="http://thermalright.com/product/axp-200-muscle/">http://thermalright.com/product/axp-200-muscle/</a>)</li>
+<li>Phanteks PH-TC12LS (74mm厚、低背ファンに交換で64mm可能) (<a href="http://www.phanteks.com/PH-TC12LS.html">http://www.phanteks.com/PH-TC12LS.html</a>)</li>
+<li>be quiet! SHADOW ROCK LP (75.4mm厚、低背ファンに交換で65mm可能) (<a href="https://www.bequiet.com/en/cpucooler/570">https://www.bequiet.com/en/cpucooler/570</a>)</li>
+<li>サイズ 大手裏剣 参 (69mm厚、ファン厚17mm) (<a href="https://www.scythe.co.jp/product/cpu-cooler/scbsk-3000/">https://www.scythe.co.jp/product/cpu-cooler/scbsk-3000/</a>)</li>
+</ul>
+<p>サイズ感順に並べると</p>
+<table>
+  <thead>
+      <tr>
+          <th></th>
+          <th>Size[mm]</th>
+          <th>Comment</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>NH-L9x65</td>
+          <td>95x95x65t</td>
+          <td>小型</td>
+      </tr>
+      <tr>
+          <td>AXP-100H Muscle</td>
+          <td>119x105x65t</td>
+          <td>中型</td>
+      </tr>
+      <tr>
+          <td>PH-TC12LS</td>
+          <td>120x120x74t</td>
+          <td>中型</td>
+      </tr>
+      <tr>
+          <td>大手裏剣 参</td>
+          <td>122x122x69t</td>
+          <td>中型</td>
+      </tr>
+      <tr>
+          <td>Shadow Rock LP</td>
+          <td>134x122x75t</td>
+          <td>大型、Webに対応M/Bリストあり</td>
+      </tr>
+      <tr>
+          <td>Steropes</td>
+          <td>129x125x60t</td>
+          <td>大型、AM4 マウンタ要問い合わせ</td>
+      </tr>
+      <tr>
+          <td>NH-L12S</td>
+          <td>146x128x70t</td>
+          <td>特大</td>
+      </tr>
+      <tr>
+          <td>Pallas</td>
+          <td>150x140x68t</td>
+          <td>特大</td>
+      </tr>
+      <tr>
+          <td>AXP-200 Muscle</td>
+          <td>150x140x73t</td>
+          <td>特大</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="メモ">メモ</h3>
+<ul>
+<li>小型は干渉の心配ほぼなし、中型はメモリ高さだけ気をつければ大丈夫</li>
+<li>大型は取り付け向き含めて要確認、特大はM/B外のパーツ(電源など)やGPUとの干渉も要確認</li>
+<li>大型でも冷却性能足りないなら液冷要検討、ただし周辺部品の冷却(M.2 SSDなど)を要考慮</li>
+<li>性能はだいたいサイズ順、ヒートシンク大きい(小さい)のに性能がやたら低い(高い)とかはない、ただしファン変えるとそれなりに性能変わる</li>
+<li>Shadow Rock LP が大き過ぎず、Webで対応M/B確認できて、高さ65mm対応可能なので良さそう</li>
+<li>120mm角 低背ファン例 Noctua NF-A12x15 PWM (15mm厚)</li>
+<li>例によって対応TDPはアテにならない</li>
+<li>特大クラスは Mini-ITX (17x17cm)からはみ出す</li>
+</ul>
+<h3 id="参考url">参考URL</h3>
+<ul>
+<li><a href="https://hardforum.com/threads/comparison-of-low-profile-cpu-coolers-50-75mm.1930056/">https://hardforum.com/threads/comparison-of-low-profile-cpu-coolers-50-75mm.1930056/</a></li>
+<li><a href="http://minimalisticpc.com/blog/hardware/test-5-low-profile-coolers/">http://minimalisticpc.com/blog/hardware/test-5-low-profile-coolers/</a></li>
+</ul>
+</section>
+
+  
+    
+  
+
+    
+  
+
+
+  <footer>
+    
+  </footer>
+</article>
+
+
+    </main><footer class="pt-5 pb-10 grid gap-3 sm:grid-cols-2">
+    <div class="text-xs font-semibold text-gray-500 order-2 sm:order-1">
+  © 2026 —
+  <a href="https://sokosun.github.io/">X に書ききれないことはここに</a> 
+  <span class="font-normal">with</span>
+  <a
+    href="https://github.com/nixentric/Lowkey-Hugo-Theme"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Lowkey
+  </a>
+</div>
+
+    <div class="order-1 sm:order-2">
+  <ul class="flex sm:justify-end gap-5">
+    
+    
+    <li>    
+      <a href="https://twitter.com/sokoX2" target="_blank" rel="me noopener noreferrer">X</a>
+    </li>
+    
+    <li>    
+      <a href="https://github.com/sokosun/" target="_blank" rel="me noopener noreferrer">GitHub</a>
+    </li>
+    
+    
+  </ul>
+</div>
+
+</footer></body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja-jp" class="scroll-smooth dark">
+  <head><meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NASの使い道</title>
+<meta name="description" content="概要
+半年くらい NAS (Synology DS119j) を使って分かったことのまとめ">
+<link rel="canonical" href="https://sokosun.github.io/posts/616396148864925696/">
+<link rel="robots" href="/robots.txt" />
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+<link rel="icon" href="/favicon.ico" type="image/x-icon" /><link rel="stylesheet" href="https://sokosun.github.io/css/app.min.ed1412d7c21067b4979494ab480b7310154bb83a8e7b45ae299333e597a1977e.css" integrity="sha256-7RQS18IQZ7SXlJSrSAtzEBVLuDqOe0WuKZMz5Zehl34=" ><link rel="stylesheet" href="https://sokosun.github.io/css/user.css" >
+</head>
+
+  <body class="max-w-screen-md mx-auto px-2.5">
+    <div class="header">
+      <header class="flex flex-col sm:flex-row items-center gap-5 sm:gap-10 pt-16 py-12">
+   
+
+
+<div class="flex-none w-20 h-20 rounded-full overflow-hidden">
+  <a href="https://sokosun.github.io/">
+    <img
+      srcset="/img/avatar_hu_839faf938ca27a75.png 80w"
+      src="/img/avatar.png"
+      width="80"
+      height="80"
+      alt="X に書ききれないことはここに"
+    />
+  </a>
+</div>
+
+  
+  <div class="flex flex-col gap-5">
+    <a href="https://sokosun.github.io/">
+  <h1 id="site-title">X に書ききれないことはここに</h1>
+</a>
+ 
+    <nav>
+  <ul>
+     
+    
+    <li>
+      <a href="/" class="">
+        Home
+      </a>
+    </li>
+    
+    <li>
+      <a href="/posts" class="">
+        Posts
+      </a>
+    </li>
+    
+  </ul>
+</nav>
+
+  </div>
+</header>
+
+      <button class="toggle-theme" aria-label="Toggle Theme" title="Toggle Theme" onclick="toggleTheme()">
+  <span class="theme-icon light"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+</svg> </span>
+  <span class="theme-icon dark"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+</svg> </span>
+</button>
+
+<script>
+  function getPreferredTheme() {
+    const saved = sessionStorage.getItem('theme');
+    if (saved) return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme) {
+    const html = document.querySelector('html');
+
+    if (theme === 'light') {
+      html.classList.remove('dark');
+      document.querySelector('.theme-icon.light').style.display = 'none';
+      document.querySelector('.theme-icon.dark').style.display = 'block';
+    } else {
+      html.classList.add('dark');
+      document.querySelector('.theme-icon.dark').style.display = 'none';
+      document.querySelector('.theme-icon.light').style.display = 'block';
+    }
+  }
+
+  function toggleTheme() {
+    const current = document.querySelector('html').classList.contains('dark') ? 'dark' : 'light';
+    const next = current === 'light' ? 'dark' : 'light';
+    sessionStorage.setItem('theme', next);
+    applyTheme(next);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    applyTheme(getPreferredTheme());
+  });
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+    if (!sessionStorage.getItem('theme')) {
+      applyTheme(e.matches ? 'dark' : 'light');
+    }
+  });
+</script>
+    </div>
+  
+    <main id="content">
+
+<article class="flex flex-col gap-10">
+  <header class="flex flex-col gap-2">
+    <h2 class="title-large">NASの使い道</h2>
+
+    <div class="meta">
+      
+      <time datetime="2020-04-26 03:59:00 -0800 -0800" title='Sun, Apr 26, 2020, 3:59 AM -0800'>
+        26/04/2020 - Estimated reading time: 1 minutes
+      </time>
+
+       
+      
+    </div>
+  </header>
+
+  
+
+  <section><h1 id="概要">概要</h1>
+<p>半年くらい NAS (Synology DS119j) を使って分かったことのまとめ</p>
+<h1 id="背景">背景</h1>
+<p>そもそも NAS を買ったのは安かったというのが一番の理由で 自動バックアップ環境が構築できればそれで充分だと思っていたのですが
+想像していなかった便利な機能、不便な機能があったのでまとめてみました。</p>
+<h1 id="便利だった機能">便利だった機能</h1>
+<ul>
+<li>DLNAサーバー (音楽)</li>
+</ul>
+<p>アンプ (Denon PMA-150H) から NAS 内の音楽ファイルを直接再生できるのがとても便利でした。
+最近のアンプの操作は電源ON/OFFも含めて全てスマホアプリでできてしまうのでアンプが凄いだけかもしれません。</p>
+<ul>
+<li>バックグラウンドコピー(自動バックアップ)</li>
+</ul>
+<p>バックアップのことを考えなくてもバックアップが完了しているというのはそれだけで便利なのですが、
+スマホでダウンロードしたファイルをPCからアクセスできるというのが想像以上に便利でした。</p>
+<p>自動バックアップがなければ、PCで使いたいファイルをスマホでダウンロードした場合コピーする手間が発生します。
+ここで自動バックアップがあれば、PCで使いたいファイルはNASにコピーされているのでコピーする手間がなくなります。</p>
+<ul>
+<li>USB-HDD 共有</li>
+</ul>
+<p>手持ちの USB-HDD を NAS に繋ぐと、自動的に共有フォルダとして追加してくれるのが便利でした。 ACアダプター必須の 3.5&quot; USB-HDD
+を繋ぐのが面倒と感じることが度々あったので NAS に繋ぎっぱなしにして(遅いけど)すぐ使えるというのは個人的に価値を感じています。</p>
+<p>もちろん全て NAS に一本化できれば USB-HDD は無くせるのですが、 我が家で有線・無線とも 10Gbps
+クラスの通信ができるようになるにはまだ少しかかりそうです。</p>
+<h1 id="不便を感じた機能">不便を感じた機能</h1>
+<ul>
+<li>Synology 純正スマホアプリ全般 (DS Audio, DS Video, DS Photo, Note Station)</li>
+</ul>
+<p>全般的にバギーだったりレスポンスがやたら遅かったり、分かってて使うなら悪くないけど他人には勧めたくない印象でした。</p>
+<h5 id="ds-audio">DS Audio</h5>
+<p>USB-DAC 経由で NAS 内に保存した音楽ファイルを(スマホをリモコンとして)再生できるので便利なのですがレスポンスが遅く、
+DLNAクライアント機能搭載のアンプなどからアクセスする場合に比べてストレスを感じました。</p>
+<h5 id="ds-video">DS Video</h5>
+<p>NASがトランスコード対応ならまだ使えるのかもしれませんが、
+例えばWebからダウンロードしてきたファイルを保存しておけばサッと再生できるというものではないので、 個人的には使い物にならないと感じました。</p>
+<h5 id="ds-photo">DS Photo</h5>
+<p>最廉価機だからというのが一番だと思うのですがレスポンスが悪く感じました。 HDDではなくSSDにしてランダムアクセスを稼げばマシになるかもしれませんが、
+個人的には使い物にならないと感じました。</p>
+<h5 id="note-station">Note Station</h5>
+<p>PC用のクライアントにおいてアカウントの認証が切れてメモのコンフリクトを起こしたり、
+スマホアプリのカーソルバグにストレスを感じたりしました。まあ、使えるんですが。</p>
+<h1 id="そのほか">そのほか</h1>
+<p>NAS が壊れたら直ぐに買いなおすだろうと思うくらいには価値を感じていますし、 またセットアップするなら HDD ではなく(ランダムアクセスの速い) SSD
+を積もうと思います。 でも本体は(私には)廉価機で十分でした。音楽再生も自動バックアップも満足していますし、
+画像・動画はほぼほぼメインPCからしかアクセスしないので NAS に保存する必要性がないことが分かりましたので。</p>
+</section>
+
+  
+    
+  
+
+    
+  
+
+
+  <footer>
+    
+  </footer>
+</article>
+
+
+    </main><footer class="pt-5 pb-10 grid gap-3 sm:grid-cols-2">
+    <div class="text-xs font-semibold text-gray-500 order-2 sm:order-1">
+  © 2026 —
+  <a href="https://sokosun.github.io/">X に書ききれないことはここに</a> 
+  <span class="font-normal">with</span>
+  <a
+    href="https://github.com/nixentric/Lowkey-Hugo-Theme"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Lowkey
+  </a>
+</div>
+
+    <div class="order-1 sm:order-2">
+  <ul class="flex sm:justify-end gap-5">
+    
+    
+    <li>    
+      <a href="https://twitter.com/sokoX2" target="_blank" rel="me noopener noreferrer">X</a>
+    </li>
+    
+    <li>    
+      <a href="https://github.com/sokosun/" target="_blank" rel="me noopener noreferrer">GitHub</a>
+    </li>
+    
+    
+  </ul>
+</div>
+
+</footer></body>
+</html>

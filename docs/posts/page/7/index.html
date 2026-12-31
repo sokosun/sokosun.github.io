@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ja-jp" class="scroll-smooth dark">
+  <head><meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+<meta name="description" content="">
+<link rel="canonical" href="https://sokosun.github.io/posts/">
+<link rel="robots" href="/robots.txt" />
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+<link rel="icon" href="/favicon.ico" type="image/x-icon" /><link rel="stylesheet" href="https://sokosun.github.io/css/app.min.ed1412d7c21067b4979494ab480b7310154bb83a8e7b45ae299333e597a1977e.css" integrity="sha256-7RQS18IQZ7SXlJSrSAtzEBVLuDqOe0WuKZMz5Zehl34=" ><link rel="stylesheet" href="https://sokosun.github.io/css/user.css" >
+</head>
+
+  <body class="max-w-screen-md mx-auto px-2.5">
+    <div class="header">
+      <header class="flex flex-col sm:flex-row items-center gap-5 sm:gap-10 pt-16 py-12">
+   
+
+
+<div class="flex-none w-20 h-20 rounded-full overflow-hidden">
+  <a href="https://sokosun.github.io/">
+    <img
+      srcset="/img/avatar_hu_839faf938ca27a75.png 80w"
+      src="/img/avatar.png"
+      width="80"
+      height="80"
+      alt="X に書ききれないことはここに"
+    />
+  </a>
+</div>
+
+  
+  <div class="flex flex-col gap-5">
+    <a href="https://sokosun.github.io/">
+  <h1 id="site-title">X に書ききれないことはここに</h1>
+</a>
+ 
+    <nav>
+  <ul>
+     
+    
+    <li>
+      <a href="/" class="">
+        Home
+      </a>
+    </li>
+    
+    <li>
+      <a href="/posts" class=" active ">
+        Posts
+      </a>
+    </li>
+    
+  </ul>
+</nav>
+
+  </div>
+</header>
+
+      <button class="toggle-theme" aria-label="Toggle Theme" title="Toggle Theme" onclick="toggleTheme()">
+  <span class="theme-icon light"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+</svg> </span>
+  <span class="theme-icon dark"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+</svg> </span>
+</button>
+
+<script>
+  function getPreferredTheme() {
+    const saved = sessionStorage.getItem('theme');
+    if (saved) return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme) {
+    const html = document.querySelector('html');
+
+    if (theme === 'light') {
+      html.classList.remove('dark');
+      document.querySelector('.theme-icon.light').style.display = 'none';
+      document.querySelector('.theme-icon.dark').style.display = 'block';
+    } else {
+      html.classList.add('dark');
+      document.querySelector('.theme-icon.dark').style.display = 'none';
+      document.querySelector('.theme-icon.light').style.display = 'block';
+    }
+  }
+
+  function toggleTheme() {
+    const current = document.querySelector('html').classList.contains('dark') ? 'dark' : 'light';
+    const next = current === 'light' ? 'dark' : 'light';
+    sessionStorage.setItem('theme', next);
+    applyTheme(next);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    applyTheme(getPreferredTheme());
+  });
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+    if (!sessionStorage.getItem('theme')) {
+      applyTheme(e.matches ? 'dark' : 'light');
+    }
+  });
+</script>
+    </div>
+  
+    <main id="content">
+
+
+
+
+<div class="flex flex-col gap-1">
+  <h1 class="text-2xl font-extrabold">
+    
+      
+      
+    </h1>
+  
+  
+</div>
+
+<section class="flex flex-col gap-10">
+  
+    <article class="flex flex-col gap-1">
+  <h1>
+    <a href="https://sokosun.github.io/posts/185796393639/">オタクの収納</a>
+  </h1>
+  
+  <span class="date">
+    <time datetime="2019-06-24 02:20:00 -0800 -0800" title='Mon, Jun 24, 2019, 2:20 AM -0800'>
+      24/06/2019
+    </time>
+  </span>
+
+  <div class="description">
+    
+      <h2 id="概要">概要</h2>
+<p>断捨離やこんまりメソッドなど物を捨てる方法論は流行ったけれど、オタクのコレクションを捨てずにかつ上手に収納するってのはあまり聞かないと思ったので、私自身の1
+0年以上に及ぶ一人暮らしから得た収納に関する知見についてのまとめ。</p>
+<h2 id="はじめに">はじめに</h2>
+<p>収納に関して検索すると「ごみは捨てろ」という当たり前のことや「この100均グッズが便利」とかいうテクニックは簡単にみつけられるものの「具体的にどんな作業を行
+えば部屋が片付けられるか」ということが非常に分かりにくいように感じたので、私が具体的に行っている方法をまとめました。</p>
+    
+  </div>
+
+  <div class="mt-2">
+    <a class="read-more" href="https://sokosun.github.io/posts/185796393639/">
+      Read more
+      <span class="w-4 h-4 stroke-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+</svg>
+
+      </span>
+    </a>
+  </div>
+</article>
+
+  
+    <article class="flex flex-col gap-1">
+  <h1>
+    <a href="https://sokosun.github.io/posts/185459113274/">ウィッグアレンジ力の高め方</a>
+  </h1>
+  
+  <span class="date">
+    <time datetime="2019-06-09 07:02:00 -0800 -0800" title='Sun, Jun 9, 2019, 7:02 AM -0800'>
+      09/06/2019
+    </time>
+  </span>
+
+  <div class="description">
+    
+      <h1 id="概要">概要</h1>
+<p>ウィッグアレンジのスキルを高めたいと思って検索してみたところ「初心者向け」「特定のキャラウィッグの作り方」のような断片的な情報が多く、体系的な情報が見当たら
+なかったので自分でまとめてみた。</p>
+<p>具体的には完成品※を見て、同じくらいの見た目のものを自力で再現するために必要となる程度の知識(の集め方)について。</p>
+<p>※ 例えば fuwat のタイムライン : <a href="https://mobile.twitter.com/fuwat_wig">https://mobile.twitter.com/fuwat_wig</a></p>
+    
+  </div>
+
+  <div class="mt-2">
+    <a class="read-more" href="https://sokosun.github.io/posts/185459113274/">
+      Read more
+      <span class="w-4 h-4 stroke-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+</svg>
+
+      </span>
+    </a>
+  </div>
+</article>
+
+  
+    <article class="flex flex-col gap-1">
+  <h1>
+    <a href="https://sokosun.github.io/posts/184504232204/">Wirecard のアクティベーション</a>
+  </h1>
+  
+  <span class="date">
+    <time datetime="2019-04-28 23:35:00 -0800 -0800" title='Sun, Apr 28, 2019, 11:35 PM -0800'>
+      28/04/2019
+    </time>
+  </span>
+
+  <div class="description">
+    
+      <h3 id="概要">概要</h3>
+<p>Newegg.com で MIR (Mail-in Rebate) 付きの商品を買って手続きをしたところ Wirecard
+のプリペイドカードが届いた。カードのアクティベーションに手間取ったのでその手続きを記録。</p>
+    
+  </div>
+
+  <div class="mt-2">
+    <a class="read-more" href="https://sokosun.github.io/posts/184504232204/">
+      Read more
+      <span class="w-4 h-4 stroke-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+</svg>
+
+      </span>
+    </a>
+  </div>
+</article>
+
+  
+    <article class="flex flex-col gap-1">
+  <h1>
+    <a href="https://sokosun.github.io/posts/182074255639/">Anet A8 組立調整</a>
+  </h1>
+  
+  <span class="date">
+    <time datetime="2019-01-17 12:16:00 -0800 -0800" title='Thu, Jan 17, 2019, 12:16 PM -0800'>
+      17/01/2019
+    </time>
+  </span>
+
+  <div class="description">
+    
+      <h3 id="概要">概要</h3>
+<p>組み立て式の格安3Dプリンタ Anet A8 (Reprap) の組み立てノウハウのまとめ。
+ちゃんと調整すれば10万円超のプリンタにも負けないくらいの精度でプリントできる割に
+適当に組み立てるとガタガタなものしかプリントできないので、私が行った調整を記録。</p>
+    
+  </div>
+
+  <div class="mt-2">
+    <a class="read-more" href="https://sokosun.github.io/posts/182074255639/">
+      Read more
+      <span class="w-4 h-4 stroke-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+</svg>
+
+      </span>
+    </a>
+  </div>
+</article>
+
+  
+    <article class="flex flex-col gap-1">
+  <h1>
+    <a href="https://sokosun.github.io/posts/181747903449/">低背CPUクーラー選び(65～75mm厚、AM4対応、空冷)</a>
+  </h1>
+  
+  <span class="date">
+    <time datetime="2019-01-06 17:16:00 -0800 -0800" title='Sun, Jan 6, 2019, 5:16 PM -0800'>
+      06/01/2019
+    </time>
+  </span>
+
+  <div class="description">
+    
+      <h3 id="概要">概要</h3>
+<p>低背CPUクーラーに関して調べたのでそのまとめ。
+結論としてはデカいヒートシンクのクーラーは冷えるが、サイズが120mm角を超えるなら干渉しないか確認が必要。</p>
+<h3 id="背景">背景</h3>
+<p>Ryzen 3000 シリーズでミニPCを自作するにあたり 「ターボを活かすならTDP 95WのCPU積んだ方が良いかもしれない※ すると Noctua
+NH-L9x65 では冷却能力不足になりそうだ」 と思ったので冷却能力の高い低背CPUクーラー(65～75mm厚)を調べました。</p>
+    
+  </div>
+
+  <div class="mt-2">
+    <a class="read-more" href="https://sokosun.github.io/posts/181747903449/">
+      Read more
+      <span class="w-4 h-4 stroke-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+</svg>
+
+      </span>
+    </a>
+  </div>
+</article>
+
+  
+    <article class="flex flex-col gap-1">
+  <h1>
+    <a href="https://sokosun.github.io/posts/181619333294/">小型PCケース選び</a>
+  </h1>
+  
+  <span class="date">
+    <time datetime="2019-01-02 04:23:00 -0800 -0800" title='Wed, Jan 2, 2019, 4:23 AM -0800'>
+      02/01/2019
+    </time>
+  </span>
+
+  <div class="description">
+    
+      <h3 id="概要">概要</h3>
+<p>卓上サイズの小型PCを自作するにあたり候補となるPCケースを調べたのでその記録。
+結論としては、フットプリントが小さい割に冷却に不安なくミッドレンジCPU&amp;GPU載せられそうな CASE-BY-CASE DESIGN Co. MI-6
+が一番良さそうでした。</p>
+    
+  </div>
+
+  <div class="mt-2">
+    <a class="read-more" href="https://sokosun.github.io/posts/181619333294/">
+      Read more
+      <span class="w-4 h-4 stroke-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+</svg>
+
+      </span>
+    </a>
+  </div>
+</article>
+
+  
+    <article class="flex flex-col gap-1">
+  <h1>
+    <a href="https://sokosun.github.io/posts/181596163174/">Tumblrテーマの簡易カスタム</a>
+  </h1>
+  
+  <span class="date">
+    <time datetime="2019-01-01 08:55:00 -0800 -0800" title='Tue, Jan 1, 2019, 8:55 AM -0800'>
+      01/01/2019
+    </time>
+  </span>
+
+  <div class="description">
+    
+      <h3 id="概要">概要</h3>
+<p>ソフトウェア関連の情報なんて古いと価値がなくなったりしますので、 Tumblrの記事に「作成日時」を自動で挿入できるようにテーマを修正しました。
+(デフォルトテーマでは非表示になっていました) その手順が分かりにくかったのでここに記録しておきます。</p>
+    
+  </div>
+
+  <div class="mt-2">
+    <a class="read-more" href="https://sokosun.github.io/posts/181596163174/">
+      Read more
+      <span class="w-4 h-4 stroke-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+</svg>
+
+      </span>
+    </a>
+  </div>
+</article>
+
+  
+    <article class="flex flex-col gap-1">
+  <h1>
+    <a href="https://sokosun.github.io/posts/114205531699/">Fabtotum トラブルシューティング</a>
+  </h1>
+  
+  <span class="date">
+    <time datetime="2015-03-21 18:31:00 -0800 -0800" title='Sat, Mar 21, 2015, 6:31 PM -0800'>
+      21/03/2015
+    </time>
+  </span>
+
+  <div class="description">
+    
+      <p>// このエントリは再構築されました</p>
+<h1 id="fabtotum-は-feeder-が弱い">FABtotum は Feeder が弱い？</h1>
+<p>いろいろプリントしてみたところ、プリント途中にフィラメントが出てこなくなることが多発しました。</p>
+    
+  </div>
+
+  <div class="mt-2">
+    <a class="read-more" href="https://sokosun.github.io/posts/114205531699/">
+      Read more
+      <span class="w-4 h-4 stroke-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+</svg>
+
+      </span>
+    </a>
+  </div>
+</article>
+
+  
+    <article class="flex flex-col gap-1">
+  <h1>
+    <a href="https://sokosun.github.io/posts/112401739759/">Fabtotum メモ</a>
+  </h1>
+  
+  <span class="date">
+    <time datetime="2015-03-01 19:54:00 -0800 -0800" title='Sun, Mar 1, 2015, 7:54 PM -0800'>
+      01/03/2015
+    </time>
+  </span>
+
+  <div class="description">
+    
+      <p>// このエントリは再構築されました</p>
+<h1 id="概要">概要</h1>
+<p>Fabtotumが到着してからいろいろと探し回って集めたり、試した情報のまとめ。</p>
+<h1 id="プリントの流れ">プリントの流れ</h1>
+<p>私が行っている、3Dデータの作成からプリントまでの流れは以下の通り。</p>
+    
+  </div>
+
+  <div class="mt-2">
+    <a class="read-more" href="https://sokosun.github.io/posts/112401739759/">
+      Read more
+      <span class="w-4 h-4 stroke-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+</svg>
+
+      </span>
+    </a>
+  </div>
+</article>
+
+  
+    <article class="flex flex-col gap-1">
+  <h1>
+    <a href="https://sokosun.github.io/posts/112277401829/">Fabtotum</a>
+  </h1>
+  
+  <span class="date">
+    <time datetime="2015-02-28 11:53:00 -0800 -0800" title='Sat, Feb 28, 2015, 11:53 AM -0800'>
+      28/02/2015
+    </time>
+  </span>
+
+  <div class="description">
+    
+      <p>// このエントリは再構築されました</p>
+<h1 id="はじめに">はじめに</h1>
+<p>先日 <a href="http://www.fabtotum.com">Fabtotum</a> (という3Dプリンタ)を入手したので、その立ち上げに関するメモを残します。</p>
+    
+  </div>
+
+  <div class="mt-2">
+    <a class="read-more" href="https://sokosun.github.io/posts/112277401829/">
+      Read more
+      <span class="w-4 h-4 stroke-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+</svg>
+
+      </span>
+    </a>
+  </div>
+</article>
+
+  
+</section>
+
+
+  
+
+<div class="pb-10 grid grid-cols-2 font-semibold">
+  
+  <div>
+    
+      <a href="/posts/page/6/" class="pagination-button">
+        <span class="h-4 w-4 stroke-2"> <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+</svg>
+ </span>
+        Newer Posts
+      </a>
+    
+  </div>
+
+  
+  <div class="flex justify-end">
+    
+  </div>
+</div>
+
+
+
+
+    </main><footer class="pt-5 pb-10 grid gap-3 sm:grid-cols-2">
+    <div class="text-xs font-semibold text-gray-500 order-2 sm:order-1">
+  © 2026 —
+  <a href="https://sokosun.github.io/">X に書ききれないことはここに</a> 
+  <span class="font-normal">with</span>
+  <a
+    href="https://github.com/nixentric/Lowkey-Hugo-Theme"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Lowkey
+  </a>
+</div>
+
+    <div class="order-1 sm:order-2">
+  <ul class="flex sm:justify-end gap-5">
+    
+    
+    <li>    
+      <a href="https://twitter.com/sokoX2" target="_blank" rel="me noopener noreferrer">X</a>
+    </li>
+    
+    <li>    
+      <a href="https://github.com/sokosun/" target="_blank" rel="me noopener noreferrer">GitHub</a>
+    </li>
+    
+    
+  </ul>
+</div>
+
+</footer></body>
+</html>
